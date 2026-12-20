@@ -145,6 +145,30 @@
 
     /* Project data — fill in links and image paths here. An empty link hides its button; an empty images list shows a placeholder. */
   const PROJECTS = {
+    mersal: {
+      title: "Mersal (مرسال)",
+      category: "Mobile · Delivery App Design, Landing Page & Promo",
+      overview:
+        "Mersal connects people who need something delivered with the nearest courier, and keeps every step of the delivery clear from request to handover. I designed the full app experience for both customers and couriers in Arabic-first RTL, then built the landing page and produced a promo video for the launch.",
+      features: [
+        "Nearest-courier matching: the closest courier accepts the request automatically",
+        "Clear delivery stages from acceptance to handover, with live order tracking",
+        "6-digit delivery code to confirm the handover",
+        "One app for two roles: customers send orders, couriers receive and deliver them",
+        "Phone number + OTP sign-in with a dark, Arabic-first RTL interface",
+      ],
+      stack: ["Figma", "UI/UX Design", "Arabic RTL", "HTML5 / CSS3 / JavaScript", "Motion Design"],
+      images: [
+        "images/mersal-1.jpg",
+        "images/mersal-2.jpg",
+        "images/mersal-3.jpg",
+      ],
+      links: {
+        playStore: "",
+        github: "",
+        demo: "https://abdullahseraf.github.io/Mersal-Landing/",
+      },
+    },
     taskmind: {
       title: "TaskMind",
       category: "Mobile · AI Productivity App",
