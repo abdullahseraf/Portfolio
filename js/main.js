@@ -154,7 +154,7 @@ if('IntersectionObserver' in window){
     if(s!==state){state=s;s?cur.dataset.s=s:cur.removeAttribute('data-s')}
     if(snap){const b=snap.getBoundingClientRect();
       snap.style.transform=`translate3d(${((mx-b.left-b.width/2)*.1).toFixed(1)}px,${((my-b.top-b.height/2)*.16).toFixed(1)}px,0) scale(1.04)`}
-    cur.classList.toggle('light',!!t.closest('.contact'));
+    cur.classList.toggle('light',!!t.closest('.contact,.reel'));
     if(!run)run=requestAnimationFrame(tick);
   },{passive:true});
   addEventListener('scroll',()=>{if(live&&!run)run=requestAnimationFrame(tick)},{passive:true});

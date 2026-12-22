@@ -31,6 +31,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap"></noscript>
 <script>document.documentElement.className+=" js lock";setTimeout(function(){var c=document.documentElement.classList;c.add("ready");c.remove("lock")},6000)</script>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/reel.css">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -66,7 +67,7 @@
       </div>
       <div class="ctas">
         <a class="btn-dark" href="#projects"><span>Explore My Work</span><b class="circ">→</b></a>
-        <a class="watch" href="#about">
+        <a class="watch" href="#reel">
           <span class="play"><svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M1 1.5V14.5L13 8L1 1.5Z" fill="#171717"/></svg></span>
           <span>Watch Intro</span>
         </a>
@@ -92,6 +93,30 @@
     </div>
     <div class="cards" id="featured-cards"></div>
     <div class="cards more" id="all-projects"></div>
+  </div>
+</section>
+
+<section class="reel" id="reel" aria-label="Showreel">
+  <div class="reel-pin">
+    <div class="reel-stage">
+      <canvas class="reel-glow" width="32" height="18" aria-hidden="true"></canvas>
+      <div class="reel-frame">
+        <div class="reel-screen">
+          <video controls playsinline preload="none" poster="assets/showreel-poster.webp">
+            <source src="assets/showreel-720.mp4" type="video/mp4" media="(max-width:720px)">
+            <source src="assets/showreel.mp4" type="video/mp4">
+          </video>
+        </div>
+        <svg class="reel-line" viewBox="0 0 1600 900" aria-hidden="true"><path pathLength="1"/></svg>
+      </div>
+      <span class="reel-word l" aria-hidden="true">Show</span>
+      <span class="reel-word r" aria-hidden="true">reel</span>
+    </div>
+    <div class="reel-bar">
+      <button type="button" class="reel-btn main" data-sound>Play with sound</button>
+      <div class="reel-chapters"></div>
+      <button type="button" class="reel-btn" data-full>Full screen</button>
+    </div>
   </div>
 </section>
 
@@ -170,5 +195,6 @@
 </footer>
 
 <script src="js/main.js" defer></script>
+<script src="js/reel.js" defer></script>
 </body>
 </html>
