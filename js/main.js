@@ -201,3 +201,12 @@ if('IntersectionObserver' in window){
   html.addEventListener('mouseleave',()=>{cur.classList.remove('show');setSnap(null);state='';cur.removeAttribute('data-s')});
   html.addEventListener('mouseenter',()=>{if(live)cur.classList.add('show')});
 })();
+
+// touch screens have no hover: the item in the middle of the screen gets the hover effect
+(()=>{
+  if(!matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let q=0;
+  const paint=()=>{q=0;const mid=innerHeight/2;
+    document.querySelectorAll('.card,.skill,.step').forEach(el=>{const r=el.getBoundingClientRect();el.classList.toggle('focus',r.top<mid&&r.bottom>mid)})};
+  addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(paint)},{passive:true});paint();
+})();

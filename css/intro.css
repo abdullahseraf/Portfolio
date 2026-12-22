@@ -102,5 +102,45 @@
 @keyframes sayLeave{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
 #skip{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:1000;font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:#171717;border:1px solid #17171733;border-radius:999px;padding:11px 22px;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.2)}
 
-@media(max-width:1050px),(prefers-reduced-motion:reduce){.hero-fx{display:none!important}}
+@media(min-width:901px) and (max-width:1050px){.hero-fx{display:none!important}}
 @media(prefers-reduced-motion:reduce){.off{outline:none!important;translate:none!important;rotate:none!important}}
+/* phones: same intro, smaller scatter so everything stays on screen */
+@media(max-width:900px){
+  .nav .logo.off{translate:28px 44px;rotate:-8deg}
+  .nh .role.off{translate:-22px -56px;rotate:-7deg}
+  .nh h1.off{translate:10px -34px;rotate:-5deg}
+  .nh>p.lead-in.off{translate:-8px 26px;rotate:4deg}
+  .nh>.btn-dark.off{translate:6px 70px;rotate:6deg}
+}
+
+/* phones: the desktop spotlight, driven by the finger. Faint everywhere, bright under the touch. */
+.tdot{display:none}
+@media(max-width:900px){
+  .nh{padding-bottom:min(350px,39svh)}
+  .hero-fx{display:block!important;opacity:0;transition:opacity .8s ease;background:radial-gradient(rgba(23,23,23,.1) 1px,transparent 1px) 0 0/18px 18px;
+    -webkit-mask-image:radial-gradient(250px circle at var(--mx,30%) var(--my,75%),#000 50%,rgba(0,0,0,.42) 100%);mask-image:radial-gradient(250px circle at var(--mx,30%) var(--my,75%),#000 50%,rgba(0,0,0,.42) 100%)}
+  .nh.fx-go .hero-fx{opacity:1}
+  .hero-fx .fx-side{position:static;background:none;overflow:visible}
+  .fx-layers,.fx-gap-line,.fx-vector,.fx-ruler-x,.fx-mini,.fx-term,.fx-c2,.fx-c4,.fx-b3{display:none}
+  .hero-fx .fx-frame{left:14px;right:auto;top:auto;bottom:228px;width:196px}
+  .hero-fx .fx-snippet{left:14px;top:auto;bottom:58px}
+  .hero-fx .fx-b1{right:12px;top:auto;bottom:310px}
+  .hero-fx .fx-b2{right:22px;bottom:250px}
+  .hero-fx .fx-c3{left:14px;top:76px}
+  .hero-fx .fx-c1{left:auto;right:14px;top:112px}
+  .hero-fx .fx-b4{left:30px;right:auto;top:142px}
+  .nh.fx-go .fx-side>*{animation:fxPop .7s cubic-bezier(.3,1.4,.5,1) backwards,fxBob 4s ease-in-out .9s infinite alternate}
+  .nh.fx-go .fx-side>:nth-child(2n){animation-delay:.15s,1.6s}
+  .nh.fx-go .fx-side>:nth-child(3n){animation-delay:.3s,2.3s}
+  .tdot{display:block;position:absolute!important;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;z-index:3!important;pointer-events:none;opacity:0;transition:opacity .25s;
+    background:rgba(118,118,128,.22);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 20px -8px rgba(0,0,0,.35),inset 0 1px 0 #fff}
+  .tdot.show{opacity:1}
+}
+@media(max-width:900px) and (max-height:700px){
+  .nh{padding-bottom:190px}
+  .hero-fx .fx-frame,.hero-fx .fx-b1,.hero-fx .fx-b4,.hero-fx .fx-c1{display:none}
+  .hero-fx .fx-snippet{bottom:30px}.hero-fx .fx-b2{bottom:176px}
+}
+@keyframes fxPop{from{opacity:0;scale:.6}}
+@keyframes fxBob{to{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){.hero-fx{opacity:1!important}}
