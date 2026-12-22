@@ -422,6 +422,7 @@
   display: none;
 }
 
+/* Hide side cards on smaller laptops so center text stays clean */
 @media (min-width: 901px) and (max-width: 1050px) {
   .hero-fx {
     display: none !important;
@@ -429,335 +430,59 @@
 }
 
 /* =========================================================
-   Mobile & Tablet Hero: 3D Morphing Design ↔ Code Deck
+   Mobile & Tablet Hero: Pure, Clean Editorial Typography
    ========================================================= */
 @media (max-width: 900px) {
+  .hero-fx,
+  .tdot {
+    display: none !important;
+  }
+
   .nh {
     min-height: 100svh;
     justify-content: center;
-    padding: calc(var(--nav-h) + 30px) 20px 38px;
-    background:
-      radial-gradient(380px circle at 50% 68%, rgba(224, 36, 94, 0.08), transparent 65%),
-      radial-gradient(420px circle at 50% 24%, rgba(216, 195, 165, 0.28), transparent 72%),
-      radial-gradient(rgba(23, 23, 23, 0.08) 1px, transparent 1px) 0 0 / 20px 20px;
-  }
-
-  /* Precision artboard crop marks in the top corners */
-  .nh::before,
-  .nh::after {
-    content: "";
-    position: absolute;
-    top: calc(var(--nav-h) + 14px);
-    width: 18px;
-    height: 18px;
-    border-top: 1.5px solid rgba(23, 23, 23, 0.22);
-    pointer-events: none;
-    z-index: 1;
-  }
-  .nh::before {
-    left: 16px;
-    border-left: 1.5px solid rgba(23, 23, 23, 0.22);
-  }
-  .nh::after {
-    right: 16px;
-    border-right: 1.5px solid rgba(23, 23, 23, 0.22);
+    padding: calc(var(--nav-h) + 24px) 24px 48px;
+    background: radial-gradient(460px circle at 50% 42%, rgba(216, 195, 165, 0.22), transparent 72%);
   }
 
   .nh .role {
-    margin: 0 0 12px;
-    padding: 7px 15px;
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    margin: 0 0 16px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #27272a;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(23, 23, 23, 0.1);
-    border-radius: 999px;
-    box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.3);
+    color: #52525b;
   }
 
   .nh h1 {
-    font-size: clamp(38px, 11vw, 58px);
+    font-size: clamp(42px, 12vw, 66px);
     line-height: 1.04;
     letter-spacing: -0.04em;
+    color: #171717;
   }
 
   .nh > p.lead-in {
-    max-width: 32ch;
-    margin: 14px auto 22px;
-    font-size: 14.5px;
-    line-height: 1.55;
+    max-width: 30ch;
+    margin: 20px auto 30px;
+    font-size: 15.5px;
+    line-height: 1.6;
     color: #52525b;
   }
 
   .nh > .btn-dark {
     width: auto;
-    min-width: 194px;
+    min-width: 204px;
     justify-content: space-between;
-    padding: 6px 6px 6px 22px;
+    padding: 6px 6px 6px 24px;
     margin: 0 auto;
   }
 
-  /* Tighter scatter during intro */
+  /* Tighter scatter during intro so everything stays inside viewport */
   .nav .logo.off { translate: 18px 28px; rotate: -7deg; }
   .nh .role.off { translate: -14px -22px; rotate: -6deg; }
   .nh h1.off { translate: 8px -18px; rotate: -4deg; }
   .nh > p.lead-in.off { translate: -8px 16px; rotate: 3deg; }
   .nh > .btn-dark.off { translate: 6px 26px; rotate: 5deg; }
-
-  .tdot {
-    display: none !important;
-  }
-
-  /* 3D Interactive Stage */
-  .hero-fx,
-  .hero-fx * {
-    box-sizing: border-box;
-  }
-
-  .hero-fx {
-    position: relative;
-    inset: auto;
-    order: 2;
-    width: 100%;
-    max-width: 344px;
-    height: 224px;
-    margin: 34px auto 0;
-    perspective: 1100px;
-    -webkit-mask-image: none;
-    mask-image: none;
-    background: none;
-    opacity: 0;
-    transform: translateY(18px) scale(0.96);
-    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    pointer-events: auto;
-    touch-action: manipulation;
-  }
-
-  /* Ambient glowing aura underneath the floating deck */
-  .hero-fx::before {
-    content: "";
-    position: absolute;
-    left: 14%;
-    right: 14%;
-    bottom: 12px;
-    height: 54px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, rgba(224, 36, 94, 0.28), rgba(216, 195, 165, 0.42), rgba(13, 153, 255, 0.24));
-    filter: blur(26px);
-    z-index: 0;
-    pointer-events: none;
-    animation: auraShift 8s ease-in-out infinite;
-  }
-
-  .nh.fx-go .hero-fx {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  .hero-fx .fx-side {
-    position: static;
-    width: auto;
-    overflow: visible;
-    background: none;
-  }
-
-  /* Hide extra clutter except one accent floating chip */
-  .fx-layers,
-  .fx-gap-line,
-  .fx-vector,
-  .fx-ruler-x,
-  .fx-mini,
-  .fx-term,
-  .fx-b1,
-  .fx-b2,
-  .fx-b3,
-  .fx-b4,
-  .fx-c2,
-  .fx-c3,
-  .fx-c4 {
-    display: none !important;
-  }
-
-  /* Figma Frame Card (Back-Left ↔ Front-Left morph) */
-  .hero-fx .fx-frame {
-    position: absolute;
-    left: 2px;
-    right: auto;
-    top: 22px;
-    width: 218px;
-    padding: 12px 13px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1.5px solid #e0245e;
-    box-shadow: 0 24px 48px -20px rgba(23, 23, 23, 0.34);
-    transform-origin: center center;
-    animation: deckFigma 8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-    will-change: transform, opacity;
-  }
-
-  .hero-fx .fx-row {
-    gap: 5px;
-    margin-bottom: 9px;
-  }
-
-  .hero-fx .fx-tool {
-    flex: 1;
-    height: 29px;
-    font-size: 12px;
-  }
-
-  .hero-fx .fx-swatches {
-    margin-bottom: 9px;
-  }
-
-  .hero-fx .fx-swatches b {
-    width: 20px;
-    height: 20px;
-  }
-
-  /* Dark Code Card (Front-Right ↔ Back-Right morph) */
-  .hero-fx .fx-snippet {
-    position: absolute;
-    left: auto;
-    right: 0;
-    top: auto;
-    bottom: 18px;
-    width: 242px;
-    padding: 12px 13px;
-    border-radius: 14px;
-    font-size: 9.6px;
-    line-height: 1.58;
-    background: linear-gradient(160deg, #1e1e20, #111113);
-    border: 1px solid rgba(216, 195, 165, 0.28);
-    box-shadow: 0 26px 52px -18px rgba(0, 0, 0, 0.55);
-    transform-origin: center center;
-    animation: deckCode 8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-    will-change: transform, opacity;
-  }
-
-  /* One crisp floating tech pill orbiting the deck corner */
-  .hero-fx .fx-c1 {
-    display: block !important;
-    position: absolute;
-    left: auto;
-    right: 8px;
-    top: 4px;
-    padding: 6px 11px;
-    font-size: 10px;
-    border-radius: 999px;
-    background: #171717;
-    color: #d8c3a5;
-    border: 1px solid rgba(216, 195, 165, 0.35);
-    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.45);
-    z-index: 5;
-    animation: chipFloat 3.6s ease-in-out infinite alternate;
-  }
-
-  /* Tap & hold (or hover) fans the two cards apart in 3D */
-  .hero-fx:active .fx-frame,
-  .hero-fx:hover .fx-frame {
-    animation-play-state: paused;
-    transform: translate(-10px, -16px) rotate(-7deg) scale(0.98);
-    opacity: 1;
-    z-index: 4;
-  }
-  .hero-fx:active .fx-snippet,
-  .hero-fx:hover .fx-snippet {
-    animation-play-state: paused;
-    transform: translate(10px, 14px) rotate(6deg) scale(0.98);
-    opacity: 1;
-    z-index: 4;
-  }
-}
-
-/* Smooth 3D card-swap choreography: Design ↔ Code */
-@keyframes deckFigma {
-  0%, 40% {
-    z-index: 3;
-    opacity: 1;
-    transform: translate(0, -6px) rotate(-4deg) scale(1.02);
-    filter: blur(0);
-  }
-  50%, 90% {
-    z-index: 1;
-    opacity: 0.78;
-    transform: translate(-4px, 16px) rotate(-8deg) scale(0.9);
-    filter: blur(0.4px);
-  }
-  100% {
-    z-index: 3;
-    opacity: 1;
-    transform: translate(0, -6px) rotate(-4deg) scale(1.02);
-    filter: blur(0);
-  }
-}
-
-@keyframes deckCode {
-  0%, 40% {
-    z-index: 1;
-    opacity: 0.8;
-    transform: translate(6px, 10px) rotate(6deg) scale(0.91);
-    filter: blur(0.4px);
-  }
-  50%, 90% {
-    z-index: 3;
-    opacity: 1;
-    transform: translate(0, -10px) rotate(2.5deg) scale(1.03);
-    filter: blur(0);
-  }
-  100% {
-    z-index: 1;
-    opacity: 0.8;
-    transform: translate(6px, 10px) rotate(6deg) scale(0.91);
-    filter: blur(0.4px);
-  }
-}
-
-@keyframes chipFloat {
-  from { transform: translateY(0) rotate(2deg); }
-  to { transform: translateY(-7px) rotate(-2deg); }
-}
-
-@keyframes auraShift {
-  0%, 100% { transform: translateX(-10%) scale(1); opacity: 0.85; }
-  50% { transform: translateX(10%) scale(1.12); opacity: 1; }
-}
-
-/* Tablet portrait: wider dramatic tilted spread */
-@media (min-width: 600px) and (max-width: 900px) {
-  .hero-fx {
-    max-width: 520px;
-    height: 230px;
-  }
-  .hero-fx .fx-frame {
-    left: 20px;
-    width: 240px;
-  }
-  .hero-fx .fx-snippet {
-    right: 20px;
-    width: 270px;
-    font-size: 10.5px;
-  }
-}
-
-/* Extra-short phones: tighten vertical rhythm */
-@media (max-width: 900px) and (max-height: 680px) {
-  .nh {
-    padding-top: calc(var(--nav-h) + 18px);
-    padding-bottom: 22px;
-  }
-  .hero-fx {
-    height: 196px;
-    margin-top: 22px;
-    transform: scale(0.92);
-  }
-  .nh.fx-go .hero-fx {
-    transform: scale(0.92);
-  }
-  .hero-fx .fx-swatches {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -765,15 +490,5 @@
     outline: none !important;
     translate: none !important;
     rotate: none !important;
-  }
-  .hero-fx {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .hero-fx .fx-frame,
-  .hero-fx .fx-snippet,
-  .hero-fx .fx-c1,
-  .hero-fx::before {
-    animation: none !important;
   }
 }
