@@ -393,3 +393,5 @@ a:focus-visible,button:focus-visible{outline:2px solid #171717;outline-offset:3p
 .contact a:focus-visible{outline-color:#f5f4f1}
 .skip{position:fixed;left:16px;top:-60px;z-index:500;background:#171717;color:#fff;padding:10px 16px;border-radius:12px;font-weight:500;font-size:13px;transition:top .25s}
 .skip:focus{top:12px}
+
+.card .info p.case{margin-top:8px;font-size:13px}

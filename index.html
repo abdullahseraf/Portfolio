@@ -26,17 +26,16 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdullah Seraf","jobTitle":"Web Designer & Developer","url":"https://abdullahseraf.github.io/Portfolio/","email":"mailto:abdullahseraf20@gmail.com","sameAs":["https://github.com/abdullahseraf","https://www.linkedin.com/in/abdullah-seraf-761bb6325/","https://x.com/AbdullahSeraf"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/scene.webp" fetchpriority="high">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap"></noscript>
-<script>document.documentElement.className+=" js lock";setTimeout(function(){var c=document.documentElement.classList;c.add("ready");c.remove("lock")},6000)</script>
+<script>document.documentElement.className+=" js ready"</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/reel.css">
+<link rel="stylesheet" href="css/intro.css">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
 
-<div class="curtain" aria-hidden="true"><div class="c-logo"><span class="c-mark">A</span><i class="c-bar"><b></b></i></div></div>
 
 <nav class="nav">
   <a class="logo" href="#home"><span class="mark">A</span><span class="logo-name">Abdullah Seraf</span></a>
@@ -51,34 +50,11 @@
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </nav>
 
-<header class="hero" id="home">
-  <div class="hero-stage"><div class="tilt"><div class="float">
-    <img class="hero-scene" src="assets/scene.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
-  </div></div></div>
-  <div class="veil"></div>
-  <div class="inner">
-
-    <div class="hero-copy">
-      <div class="eyebrow-line"><span>HELLO, I'M ABDULLAH</span><i></i></div>
-      <h1><span class="ln" style="--i:0"><span>I design and</span></span><span class="ln" style="--i:1"><span>build apps and</span></span><span class="ln" style="--i:2"><em>websites.</em></span></h1>
-      <div class="sub">
-        <p class="sub-1">Full-Stack Developer &amp; UI/UX Designer</p>
-        <p class="sub-2">React, React Native and Figma, from first sketch to a shipped app.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn-dark" href="#projects"><span>Explore My Work</span><b class="circ">→</b></a>
-        <a class="watch" href="#reel">
-          <span class="play"><svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M1 1.5V14.5L13 8L1 1.5Z" fill="#171717"/></svg></span>
-          <span>Watch Intro</span>
-        </a>
-      </div>
-    </div>
-
-  </div>
-    <div class="scroll-hint">
-      <svg width="24" height="38" viewBox="0 0 24 38" fill="none"><path d="M12 1C18.0751 1 23 5.92487 23 12V26C23 32.0751 18.0751 37 12 37C5.92487 37 1 32.0751 1 26V12C1 5.92487 5.92487 1 12 1Z" stroke-width="1.5" stroke="#171717" stroke-opacity="0.5"/><path d="M13 9C13 8.44772 12.5523 8 12 8C11.4477 8 11 8.44772 11 9V15C11 15.5523 11.4477 16 12 16C12.5523 16 13 15.5523 13 15V9Z" fill="#171717"/></svg>
-      <i></i><span>Scroll to explore</span>
-    </div>
+<header class="nh" id="home">
+  <p class="role">Web Designer &amp; Developer</p>
+  <h1>I design it.<br>Then I build it.</h1>
+  <p class="lead-in">I’m Abdullah. Apps and websites, from the first Figma frame to the shipped product.</p>
+  <a class="btn-dark" href="#projects"><span>See my work</span><b class="circ">→</b></a>
 </header>
 
 <section class="featured" id="projects">
@@ -120,24 +96,6 @@
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="inner">
-    <hr class="divider">
-    <div class="about-row">
-      <div class="about-intro">
-        <p class="kicker">ABOUT ME</p>
-        <h2>I design it,<br>then I build it.</h2>
-        <p class="about-lead">I'm Abdullah. I design interfaces in Figma and build them with React and React Native.</p>
-      </div>
-      <div class="about-points">
-        <div class="point"><h3>Who I am</h3><p>I make websites and mobile apps, and I do both the design and the code.</p></div>
-        <div class="point"><h3>What I build</h3><p>Websites and landing pages in React, mobile apps in React Native, and the Figma designs behind them.</p></div>
-        <div class="point last"><h3>How I learn</h3><p>By building real projects, then going back to improve the ones I have already shipped.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="skills" id="skills">
   <div class="inner">
     <div class="heading">
@@ -158,12 +116,12 @@
   </div>
 </section>
 
-<section class="approach" id="approach">
+<section class="approach" id="about">
   <div class="inner">
     <div class="heading">
-      <p class="kicker">APPROACH</p>
+      <p class="kicker">ABOUT ME</p>
       <h2>How I work</h2>
-      <p class="lead">From first sketch to a shipped app.</p>
+      <p class="lead">I design interfaces in Figma, then build them with React and React Native.</p>
     </div>
     <div class="steps">
       <div class="step"><b class="badge">01</b><div class="txt"><h3>Design</h3><p>Wireframes, UI and prototypes in Figma.</p></div></div>
@@ -195,6 +153,7 @@
 </footer>
 
 <script src="js/main.js" defer></script>
+<script src="js/intro.js" defer></script>
 <script src="js/reel.js" defer></script>
 </body>
 </html>

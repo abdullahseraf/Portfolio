@@ -1,0 +1,20 @@
+.nh{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:110px 5vw 0}
+.nh h1{font-size:clamp(38px,6.5vw,92px);line-height:1;letter-spacing:-.03em;margin:0}
+.nh>p{max-width:44ch;margin:16px 0 20px}
+.nh h1{width:auto;max-width:none}
+.nh .role{margin:0 0 14px;font-weight:600;font-size:15px}
+.off{outline:1.5px dashed #e0245e;outline-offset:4px}
+.nh h1.off{translate:-7vw 30px;rotate:-5deg}
+.nh>p.lead-in.off{translate:12vw -34px;rotate:3deg}
+.nh>.btn-dark.off{translate:-22vw 18px;rotate:8deg}
+.drag{transition:translate .42s cubic-bezier(.3,1.3,.5,1),rotate .42s!important}
+#mouse{position:absolute;left:0;top:0;z-index:999;pointer-events:none;filter:drop-shadow(0 3px 5px #0005)}
+.nh{justify-content:center;padding-bottom:80px}
+.nav .logo.off{translate:44px 30px;rotate:-10deg}
+.nav .links.off{translate:-70px 46px;rotate:4deg}
+.nav .talk.off{translate:-40px 70px;rotate:9deg}
+.nh .role.off{translate:-18vw -60px;rotate:-9deg}
+#say{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;justify-items:center;gap:32px;padding:24px;text-align:center;background:#fff;color:#171717;font:600 clamp(36px,7vw,88px)/1.1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.03em}
+
+#say button{font:600 16px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:0;background:#171717;color:#fff;border:0;border-radius:999px;padding:16px 36px;cursor:pointer}
+#skip{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:1000;font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:#171717;border:1px solid #17171733;border-radius:999px;padding:11px 22px;cursor:pointer}

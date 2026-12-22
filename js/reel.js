@@ -4,7 +4,7 @@ const $=s=>sec.querySelector(s), v=$('video'), screen=$('.reel-screen'), line=$(
   glow=$('.reel-glow'), words=sec.querySelectorAll('.reel-word'), bar=$('.reel-bar'), list=$('.reel-chapters'),
   soundBtn=$('[data-sound]'), fullBtn=$('[data-full]'), nav=document.querySelector('.nav');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, saver=navigator.connection?.saveData;
-const END=27, CH=[['Idea',0],['This site',3],['Mersal',7.3],['TaskMind',11.2],['Ajir',13.8],['Web work',16.7],['Outro',23.4]];
+const END=22.7, CH=[['Idea',0],['Mersal',3],['TaskMind',6.9],['Ajir',9.5],['Web work',12.4],['Outro',19.1]];
 let userPaused=reduce||!!saver, userMuted=false, full=false, raf=0, last=0;
 
 sec.classList.add('live'); if(!reduce) sec.classList.add('motion');
@@ -68,7 +68,7 @@ const A=[[700,0],[900,0],[1250,900],[1025,900],[943,690],[657,690],[575,900],[35
 const clamp=x=>Math.min(1,Math.max(0,x)), ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 const pct=([x,y])=>`${(x/16).toFixed(2)}% ${(y/9).toFixed(2)}%`;
-const OPEN=2.2; // screens of scroll until the frame is fully open
+const OPEN=1.2; // screens of scroll until the frame is fully open
 let queued=0;
 const paint=()=>{
   queued=0; const r=sec.getBoundingClientRect(), h=innerHeight;

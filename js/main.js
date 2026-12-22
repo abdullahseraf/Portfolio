@@ -1,10 +1,10 @@
 // Projects (from https://abdullahseraf.github.io/Portfolio/). Featured = first three, as in the Figma design.
 const PROJECTS = [
- {title:"Mersal",badge:"Mobile App · Figma",img:"assets/mersal-1.webp",radius:20,g:["#f0efec","#c8c9cc"],link:"https://abdullahseraf.github.io/Mersal-Landing/",
+ {title:"Mersal",problem:"",role:"",result:"",badge:"Mobile App · Figma",img:"assets/mersal-1.webp",radius:20,g:["#f0efec","#c8c9cc"],link:"https://abdullahseraf.github.io/Mersal-Landing/",
   text:"Delivery app that matches a sender with the nearest courier. Arabic-first RTL interface, plus a landing page and a promo video.",tags:["Figma","UI/UX","Arabic RTL"]},
- {title:"TaskMind",badge:"Mobile App",img:"assets/Taskmind.webp",g:["#f4eadb","#d8c3a5"],link:"",
+ {title:"TaskMind",problem:"",role:"",result:"",badge:"Mobile App",img:"assets/Taskmind.webp",g:["#f4eadb","#d8c3a5"],link:"",
   text:"Mobile app for goals, tasks and daily planning, with AI suggestions.",tags:["React Native","Expo","TypeScript"]},
- {title:"Ajir",badge:"Google Play",img:"assets/Ajir.webp",g:["#ededeb","#b9babd"],link:"https://play.google.com/store/apps/details?id=com.anonymous.ajir&pli=1",
+ {title:"Ajir",problem:"",role:"",result:"",badge:"Google Play",img:"assets/Ajir.webp",g:["#ededeb","#b9babd"],link:"https://play.google.com/store/apps/details?id=com.anonymous.ajir&pli=1",
   text:"Prayer times by location, adhkar and Quran pages, with tracking and notifications.",tags:["React Native","Firebase","Adhan"]},
  {title:"Nike Store",device:"laptop",badge:"Web Project",img:"assets/nike.webp",g:["#f0efec","#c8c9cc"],link:"https://abdullahseraf.github.io/Nike-Store/",
   text:"Landing page for a shoe store, built with plain HTML, CSS and JavaScript.",tags:["HTML5","CSS3","JavaScript"]},
@@ -39,6 +39,7 @@ function card(p){
     <div class="info">
       <div class="title-row"><h3>${esc(p.title)}</h3><span class="go">↗</span></div>
       <p>${esc(p.text)}</p>
+      ${[['Problem',p.problem],['My role',p.role],['Result',p.result]].filter(x=>x[1]).map(([k,v])=>`<p class="case"><b>${k}:</b> ${esc(v)}</p>`).join('')}
       <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
     </div></${tag}>`;
 }
@@ -70,21 +71,12 @@ if('IntersectionObserver' in window){
 
 // ---------- motion ----------
 (()=>{
-  const html=document.documentElement, hero=document.getElementById('home'), scene=hero.querySelector('.hero-scene'), curtain=document.querySelector('.curtain');
+  const html=document.documentElement, hero=document.getElementById('home');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const h2s=[...document.querySelectorAll('h2')];
   const rv=[...document.querySelectorAll('.sec-head,.card,.about-intro,.point,.skill,.step,.currently,.contact .inner>*:not(h2)')];
 
-  // 1) headline: split into letters, headings into words (before anything is shown)
-  const h1=hero.querySelector('h1'); h1.setAttribute('aria-label',h1.textContent.replace(/\s+/g,' ').trim());
-  let ci=0;
-  h1.querySelectorAll('.ln').forEach(ln=>{
-    ln.classList.add('split'); const t=ln.firstElementChild, text=t.textContent; t.textContent=''; t.setAttribute('aria-hidden','true');
-    text.split(' ').forEach((w,k,a)=>{const wd=document.createElement('span');wd.className='wd';
-      [...w].forEach(c=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--c',ci++);s.textContent=c;wd.appendChild(s)});
-      t.appendChild(wd); if(k<a.length-1)t.appendChild(document.createTextNode(' '))});
-  });
   const words=(node,ctr)=>[...node.childNodes].forEach(n=>{
     if(n.nodeType===3){const f=document.createDocumentFragment();
       n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;
@@ -93,16 +85,6 @@ if('IntersectionObserver' in window){
       n.replaceWith(f)}
     else if(n.nodeType===1&&n.tagName!=='BR')words(n,ctr)});
   h2s.forEach(h=>{h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());words(h,{n:0})});
-
-  // 2) opening: curtain lifts when the art is ready (900ms minimum so it reads as a moment, not a flicker)
-  const t0=performance.now(); let imgOk=scene.complete, started=false;
-  const reveal=()=>{html.classList.add('ready');html.classList.remove('lock');hero.classList.add('loaded')};
-  const open=()=>{
-    if(curtain&&!reduce){curtain.classList.add('go');curtain.addEventListener('animationend',e=>{if(e.animationName==='curtainUp')curtain.remove()});setTimeout(reveal,420)}
-    else{if(curtain)curtain.remove();reveal()}};
-  const tryGo=()=>{if(started||!imgOk)return;started=true;setTimeout(open,Math.max(0,(reduce?0:900)-(performance.now()-t0)))};
-  if(!imgOk)['load','error'].forEach(ev=>scene.addEventListener(ev,()=>{imgOk=true;tryGo()}));
-  setTimeout(()=>{imgOk=true;tryGo()},2500); tryGo();
 
   // 3) scroll reveals
   rv.forEach(el=>{el.classList.add('rv');const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.setProperty('--i',Math.min(sib.indexOf(el),6))});
@@ -114,13 +96,6 @@ if('IntersectionObserver' in window){
     new IntersectionObserver(es=>es.forEach(e=>hero.classList.toggle('off',!e.isIntersecting))).observe(hero);
   }
   if(reduce||!fine)return;
-
-  // 4) 3D depth on the art
-  const tilt=hero.querySelector('.tilt'); let raf=0,px=0,py=0;
-  const paint=()=>{raf=0;const r=hero.getBoundingClientRect(),nx=(px-r.left)/r.width-.5,ny=(py-r.top)/r.height-.5;
-    tilt.style.transform=`perspective(1400px) rotateY(${(nx*4).toFixed(2)}deg) rotateX(${(-ny*3).toFixed(2)}deg) translate3d(${(-nx*22).toFixed(1)}px,${(-ny*14).toFixed(1)}px,0) scale(1.06)`};
-  hero.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(paint)},{passive:true});
-  hero.addEventListener('pointerleave',()=>{tilt.style.transform=''});
 
   // 5) iPhone/iPad-style pointer: free = small glass circle, buttons/links = it morphs around them and they lift,
   //    text = thin I-beam, project cards = larger circle labelled "Open"
