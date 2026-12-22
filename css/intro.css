@@ -104,3 +104,11 @@
 
 @media(max-width:1050px),(prefers-reduced-motion:reduce){.hero-fx{display:none!important}}
 @media(prefers-reduced-motion:reduce){.off{outline:none!important;translate:none!important;rotate:none!important}}
+/* phones: same intro, smaller scatter so everything stays on screen */
+@media(max-width:900px){
+  .nav .logo.off{translate:28px 44px;rotate:-8deg}
+  .nh .role.off{translate:-22px -56px;rotate:-7deg}
+  .nh h1.off{translate:10px -34px;rotate:-5deg}
+  .nh>p.lead-in.off{translate:-8px 26px;rotate:4deg}
+  .nh>.btn-dark.off{translate:6px 70px;rotate:6deg}
+}
