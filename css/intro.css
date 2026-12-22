@@ -102,7 +102,11 @@
 @keyframes sayLeave{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
 #skip{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:1000;font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:#171717;border:1px solid #17171733;border-radius:999px;padding:11px 22px;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.2)}
 
+<<<<<<< HEAD
 @media(min-width:901px) and (max-width:1050px){.hero-fx{display:none!important}}
+=======
+@media(max-width:1050px),(prefers-reduced-motion:reduce){.hero-fx{display:none!important}}
+>>>>>>> 8d4f195876c0cc4edac44bd002877d311063ae3c
 @media(prefers-reduced-motion:reduce){.off{outline:none!important;translate:none!important;rotate:none!important}}
 /* phones: same intro, smaller scatter so everything stays on screen */
 @media(max-width:900px){
@@ -112,6 +116,7 @@
   .nh>p.lead-in.off{translate:-8px 26px;rotate:4deg}
   .nh>.btn-dark.off{translate:6px 70px;rotate:6deg}
 }
+<<<<<<< HEAD
 
 /* phones: the desktop spotlight, driven by the finger. Faint everywhere, bright under the touch. */
 .tdot{display:none}
@@ -144,3 +149,5 @@
 @keyframes fxPop{from{opacity:0;scale:.6}}
 @keyframes fxBob{to{translate:0 -8px}}
 @media(prefers-reduced-motion:reduce){.hero-fx{opacity:1!important}}
+=======
+>>>>>>> 8d4f195876c0cc4edac44bd002877d311063ae3c
