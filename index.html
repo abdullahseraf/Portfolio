@@ -28,12 +28,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap"></noscript>
-<script>document.documentElement.className+=" js ready"</script>
+<script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/reel.css">
 <link rel="stylesheet" href="css/intro.css">
 </head>
 <body>
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="c-logo"><b class="c-mark">A</b><span class="c-bar"><b></b></span></div>
+</div>
 <a class="skip" href="#projects">Skip to projects</a>
 
 
@@ -42,15 +45,78 @@
   <div class="links" id="links">
     <a class="on" href="#home">Home</a>
     <a href="#projects">Projects</a>
-    <a href="#about">About</a>
     <a href="#skills">Skills</a>
+    <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </div>
   <a class="talk" href="#contact"><span class="dot"></span><span>Let's Talk</span><span class="arrow">→</span></a>
-  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
 </nav>
 
 <header class="nh" id="home">
+  <div class="hero-fx" aria-hidden="true">
+    <div class="fx-side fx-design">
+      <div class="fx-frame">
+        <span class="fx-frame-label">Frame 1 · Hero</span>
+        <i class="fx-h tl"></i><i class="fx-h tr"></i><i class="fx-h bl"></i><i class="fx-h br"></i>
+        <div class="fx-row">
+          <span class="fx-tool active">↖</span>
+          <span class="fx-tool">#</span>
+          <span class="fx-tool">✎</span>
+          <span class="fx-tool">T</span>
+          <span class="fx-tool">◯</span>
+        </div>
+        <div class="fx-swatches">
+          <b style="background:#171717"></b>
+          <b style="background:#d8c3a5"></b>
+          <b style="background:#b8995f"></b>
+          <b style="background:#f5f4f1;border:1px solid #17171722"></b>
+        </div>
+        <div class="fx-measure"><span>W 1440</span><span>H 900</span><span>Auto</span></div>
+      </div>
+      <div class="fx-badge-float fx-b1">✦ Auto layout · Gap 16</div>
+      <div class="fx-badge-float fx-b2">Radius 22px</div>
+      <div class="fx-badge-float fx-b3">Plus Jakarta · 600</div>
+      <div class="fx-badge-float fx-b4">⌘G · Group 12</div>
+      <div class="fx-layers">
+        <div><span>▾</span> Frame / Hero</div>
+        <div class="sub-l"><span>T</span> Display Heading</div>
+        <div class="sub-l"><span>▢</span> Primary Button</div>
+        <div class="sub-l"><span>◈</span> Component / Nav</div>
+      </div>
+      <div class="fx-gap-line"><span>24</span></div>
+      <div class="fx-vector">
+        <svg viewBox="0 0 180 70" fill="none">
+          <path d="M10 58 C 48 8, 122 64, 170 14" stroke="#b8995f" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="10" cy="58" r="3.5" fill="#fff" stroke="#e0245e" stroke-width="1.5"/>
+          <circle cx="170" cy="14" r="3.5" fill="#fff" stroke="#e0245e" stroke-width="1.5"/>
+          <line x1="10" y1="58" x2="48" y2="8" stroke="#17171738" stroke-width="1"/>
+          <line x1="170" y1="14" x2="122" y2="64" stroke="#17171738" stroke-width="1"/>
+          <circle cx="48" cy="8" r="2.5" fill="#171717"/>
+          <circle cx="122" cy="64" r="2.5" fill="#171717"/>
+        </svg>
+      </div>
+      <div class="fx-ruler-x"><span>0</span><span>120</span><span>240</span><span>360</span></div>
+    </div>
+    <div class="fx-side fx-code">
+      <pre class="fx-snippet"><code><span class="c-k">const</span> <span class="c-f">Hero</span> = () =&gt; (
+  &lt;<span class="c-t">section</span> <span class="c-a">className</span>=<span class="c-s">"grid"</span>&gt;
+    &lt;<span class="c-t">Title</span>&gt;Design. Build.&lt;/<span class="c-t">Title</span>&gt;
+    &lt;<span class="c-t">CTA</span> <span class="c-a">href</span>=<span class="c-s">"#projects"</span> /&gt;
+  &lt;/<span class="c-t">section</span>&gt;
+);</code></pre>
+      <div class="fx-badge-float fx-c1">&lt;/&gt; React · TypeScript</div>
+      <div class="fx-badge-float fx-c2">60fps · GPU transform</div>
+      <div class="fx-badge-float fx-c3">git push origin main</div>
+      <div class="fx-badge-float fx-c4">npm run build ✓</div>
+      <pre class="fx-mini"><code><span class="c-a">display</span>: <span class="c-s">flex</span>;
+<span class="c-a">gap</span>: <span class="c-n">16px</span>;
+<span class="c-a">border-radius</span>: <span class="c-n">22px</span>;</code></pre>
+      <pre class="fx-term"><code><span class="c-p">$</span> expo start --ios
+<span class="c-s">› Metro ready in 1.2s</span>
+<span class="c-f">› 0 errors, 0 warnings</span></code></pre>
+    </div>
+  </div>
   <p class="role">Web Designer &amp; Developer</p>
   <h1>I design it.<br>Then I build it.</h1>
   <p class="lead-in">I’m Abdullah. Apps and websites, from the first Figma frame to the shipped product.</p>
@@ -66,6 +132,12 @@
         <p class="lead">Apps, websites and UI designs I have made.</p>
       </div>
       <a class="btn-light" href="#all-projects" id="toggle"><span>All Projects</span><b class="circ dark">→</b></a>
+    </div>
+    <div class="filters" id="project-filters" role="group" aria-label="Filter projects">
+      <button type="button" class="flt on" data-filter="all">All</button>
+      <button type="button" class="flt" data-filter="mobile">Mobile</button>
+      <button type="button" class="flt" data-filter="web">Web</button>
+      <button type="button" class="flt" data-filter="design">UI/UX</button>
     </div>
     <div class="cards" id="featured-cards"></div>
     <div class="cards more" id="all-projects"></div>
@@ -142,7 +214,10 @@
   <div class="inner">
     <p class="c-kicker">LET'S TALK</p>
     <h2>Got a project?<br>Send me<br><em>an email.</em></h2>
-    <a class="email" href="mailto:abdullahseraf20@gmail.com"><span>abdullahseraf20@gmail.com</span><b class="circ big">→</b></a>
+    <div class="email-row">
+      <a class="email" href="mailto:abdullahseraf20@gmail.com"><span>abdullahseraf20@gmail.com</span><b class="circ big">→</b></a>
+      <button type="button" class="copy-email" id="copy-email" data-email="abdullahseraf20@gmail.com" aria-label="Copy email address">Copy</button>
+    </div>
     <div class="social">
       <a href="https://github.com/abdullahseraf" target="_blank" rel="noopener"><span>GitHub</span><span class="ar">↗</span></a>
       <a href="https://www.linkedin.com/in/abdullah-seraf-761bb6325/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="ar">↗</span></a>

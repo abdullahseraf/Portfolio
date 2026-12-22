@@ -42,22 +42,14 @@ v.addEventListener('play',()=>{run();label()});
 ['pause','ended','volumechange'].forEach(e=>v.addEventListener(e,label));
 v.addEventListener('seeked',run);
 
-soundBtn.onclick=()=>{if(v.paused||v.muted)withSound(!v.paused&&v.muted);else{userMuted=true;v.muted=true}label()};
+soundBtn.onclick=()=>{if(v.paused||v.muted)withSound(false);else{userMuted=true;v.muted=true}label()};
 screen.onclick=()=>{if(document.fullscreenElement)return;if(v.paused){userPaused=false;play()}else{userPaused=true;v.pause()}};
 fullBtn.onclick=()=>{withSound(false);if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen){const go=()=>v.webkitEnterFullscreen();v.readyState?go():v.addEventListener('loadedmetadata',go,{once:true})}};
 document.addEventListener('fullscreenchange',()=>v.controls=document.fullscreenElement===v);
 
 // reduced motion: no autoplay, just stop when off screen
 if(reduce)new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause()},{threshold:.25}).observe(screen);
-new IntersectionObserver(([e])=>nav?.classList.toggle('on-dark',e.isIntersecting),{rootMargin:'0px 0px -92% 0px'}).observe(sec);
-
-// "Watch Intro": scroll to the fully opened film; it starts there
-document.querySelector('a.watch')?.addEventListener('click',e=>{
-  e.preventDefault();userPaused=false;userMuted=false;v.currentTime=0;
-  const top=sec.getBoundingClientRect().top+scrollY;
-  if(reduce)play();
-  scrollTo({top:reduce?top:top+innerHeight*(OPEN+.3),behavior:reduce?'auto':'smooth'});
-});
+new IntersectionObserver(([e])=>{if(window.__setDarkSection)window.__setDarkSection('reel',e.isIntersecting);else nav?.classList.toggle('on-dark',e.isIntersecting)},{rootMargin:'0px 0px -92% 0px'}).observe(sec);
 label();
 if(reduce) return;
 
@@ -76,7 +68,7 @@ const paint=()=>{
   // play only when fully open and still on screen
   const now=m>=1&&r.bottom>h*.6;
   if(now!==full){full=now;if(!now)v.pause();else if(!userPaused&&!v.ended)play()}
-  if(t>-1)v.preload='auto';
+  if(t>-1&&!saver)v.preload='auto';
   if(r.bottom<0||r.top>h) return;
   hint.textContent=m<1?'Scroll to open the showreel ↓':'Keep scrolling ↓';
   const o=A.map((a,i)=>mix(a,R[i],m)), k=H.map(a=>mix(a,[800,390],clamp(m*1.6)));
