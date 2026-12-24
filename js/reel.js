@@ -4,7 +4,7 @@ const $=s=>sec.querySelector(s), v=$('video'), screen=$('.reel-screen'), line=$(
   glow=$('.reel-glow'), words=sec.querySelectorAll('.reel-word'), bar=$('.reel-bar'), list=$('.reel-chapters'),
   soundBtn=$('[data-sound]'), fullBtn=$('[data-full]'), nav=document.querySelector('.nav');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, saver=navigator.connection?.saveData;
-const END=22.7, CH=[['Idea',0],['Mersal',3],['TaskMind',6.9],['Ajir',9.5],['Web work',12.4],['Outro',19.1]];
+const END=27, CH=[['Idea',0],['Portfolio',3.3],['Mersal',7.15],['TaskMind',11],['Ajir',13.75],['Web work',16.5],['Outro',23.65]];
 let userPaused=reduce||!!saver, userMuted=false, full=false, raf=0, last=0;
 
 sec.classList.add('live'); if(!reduce) sec.classList.add('motion');
