@@ -44,20 +44,6 @@ const PROJECTS = [
   },
   {
     num: "04",
-    title: "Nike Store",
-    category: "WEB",
-    type: "web",
-    img: "assets/projects/nike-web.png",
-    link: "https://abdullahseraf.github.io/Nike-Store/",
-    text: "Landing page for a shoe store, built with plain HTML, CSS and JavaScript.",
-    problem: "Turning a static product showcase into a bold, interactive storefront.",
-    role: "UI Design & Frontend Development",
-    result: "High-contrast hero showcase with interactive product selection.",
-    figmaTags: ["Frame / Desktop", "Hero Section"],
-    techTags: ["HTML5 · CSS3", "JavaScript"]
-  },
-  {
-    num: "05",
     title: "Mersal Landing",
     category: "WEB",
     type: "web",
@@ -71,7 +57,7 @@ const PROJECTS = [
     techTags: ["HTML5 · CSS3", "JavaScript"]
   },
   {
-    num: "06",
+    num: "05",
     title: "Adidas Concept",
     category: "WEB",
     type: "web",
@@ -107,24 +93,20 @@ const PROJECTS = [
   const elList = document.getElementById('sc-list');
   const elNext = document.getElementById('sc-next');
   const elNextLabel = document.getElementById('sc-next-label');
-  const elSteps = document.getElementById('sc-steps');
   const elUrlBar = document.getElementById('sc-url-bar');
   const elMobileBar = document.getElementById('sc-mobile-bar');
+  const elLiveBadge = document.getElementById('sc-live-badge');
   const stage = document.getElementById('showcase-stage');
-  const section = document.getElementById('projects');
 
   let activeIdx = 0;
-  let splitPct = 50;
-  let userOverrodeSplit = false;
+  let splitPct = 6;
 
   const setSplit = pct => {
-    splitPct = Math.max(5, Math.min(95, pct));
+    splitPct = Math.max(4, Math.min(95, pct));
     device.style.setProperty('--split', splitPct.toFixed(1) + '%');
     elDivider.setAttribute('aria-valuenow', String(Math.round(splitPct)));
     elFloatL.classList.toggle('is-dim', splitPct < 24);
     elFloatR.classList.toggle('is-dim', splitPct > 78);
-    const stepIdx = splitPct > 68 ? 0 : splitPct < 32 ? 2 : 1;
-    elSteps.querySelectorAll('.sc-step-card').forEach((c, i) => c.classList.toggle('on', i === stepIdx));
   };
 
   const wireframeMarkup = type => type === 'mobile'
@@ -144,33 +126,6 @@ const PROJECTS = [
          </div>
          <div class="wf-web-circle"><span class="wf-cross"></span></div>
        </div>`;
-
-  const stepsMarkup = type => {
-    const isWeb = type === 'web';
-    const items = isWeb
-      ? [
-          { t: "١ · فريم", d: "المخطط بيظهر قسم قسم", split: 86, cls: "is-web" },
-          { t: "٢ · البناء", d: "الخط الذهبي يمسح، وبعدين الصفحة بتنزل جوّا المتصفح", split: 50, cls: "is-web split" },
-          { t: "٣ · متجاوب", d: "المتصفح بيضيق لموبايل، وبعدين المشروع التالي", split: 10, cls: "" }
-        ]
-      : [
-          { t: "١ · فريم", d: "الطبقات والقياسات بتظهر وحدة وحدة", split: 86, cls: "" },
-          { t: "٢ · البناء", d: "الخط الذهبي يمسح، وملاحظات فيغما تتبدل بالتقنيات", split: 50, cls: "split" },
-          { t: "٣ · منتج حي", d: "الجهاز بيميل بنعومة مع الماوس، وبعدين المشروع التالي", split: 10, cls: "live" }
-        ];
-    return items.map((s, idx) => `
-      <button type="button" class="sc-step-card${idx === 1 ? ' on' : ''}" data-split="${s.split}">
-        <div class="sc-step-copy">
-          <h4>${s.t}</h4>
-          <p>${s.d}</p>
-        </div>
-        <div class="sc-mini ${s.cls}" aria-hidden="true">
-          <span class="sc-mini-bar"></span>
-          <span class="sc-mini-box"></span>
-          ${s.cls.includes('split') || s.cls === 'live' ? '<span class="sc-mini-dark"></span>' : ''}
-        </div>
-      </button>`).join('');
-  };
 
   const renderNav = () => {
     elList.innerHTML = PROJECTS.map((p, i) => `
@@ -202,12 +157,15 @@ const PROJECTS = [
     elResult.textContent = p.result;
     elWatermark.textContent = p.num;
 
-    if (p.link) {
-      elLink.href = p.link;
-      elLink.classList.remove('is-hidden');
-    } else {
-      elLink.classList.add('is-hidden');
+    if (elLink) {
+      if (p.link) {
+        elLink.href = p.link;
+        elLink.classList.remove('is-hidden');
+      } else {
+        elLink.classList.add('is-hidden');
+      }
     }
+    if (elLiveBadge) elLiveBadge.classList.toggle('is-hidden', !p.link);
 
     device.classList.add('is-switching');
     setTimeout(() => device.classList.remove('is-switching'), 220);
@@ -224,7 +182,6 @@ const PROJECTS = [
     const icons = ["▢", "✦", "◈"];
     elFloatL.innerHTML = p.figmaTags.map((t, i) => `<span class="sc-pill"><i class="ic">${icons[i % icons.length]}</i>${esc(t)}</span>`).join('');
     elFloatR.innerHTML = p.techTags.map(t => `<span class="sc-pill">${esc(t)}</span>`).join('');
-    elSteps.innerHTML = stepsMarkup(p.type);
     setSplit(splitPct);
     renderNav();
   };
@@ -240,19 +197,12 @@ const PROJECTS = [
     });
   }
   elNext.addEventListener('click', () => selectProject(activeIdx + 1));
-  elSteps.addEventListener('click', e => {
-    const card = e.target.closest('.sc-step-card');
-    if (!card) return;
-    userOverrodeSplit = true;
-    setSplit(Number(card.dataset.split));
-  });
 
   // Pointer drag on split handle
   let dragging = false;
   const updateFromClientX = clientX => {
     const r = elViewport.getBoundingClientRect();
     if (!r.width) return;
-    userOverrodeSplit = true;
     setSplit(((clientX - r.left) / r.width) * 100);
   };
   elDivider.addEventListener('pointerdown', e => {
@@ -271,26 +221,9 @@ const PROJECTS = [
   elDivider.addEventListener('pointerup', stopDrag);
   elDivider.addEventListener('pointercancel', stopDrag);
   elDivider.addEventListener('keydown', e => {
-    userOverrodeSplit = true;
     if (e.key === 'ArrowLeft') setSplit(splitPct - 5);
     if (e.key === 'ArrowRight') setSplit(splitPct + 5);
   });
-
-  // Scroll-driven wireframe -> product reveal when user hasn't manually dragged
-  if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let sTick = 0;
-    const onScroll = () => {
-      if (sTick || userOverrodeSplit || dragging) return;
-      sTick = requestAnimationFrame(() => {
-        sTick = 0;
-        const r = section.getBoundingClientRect();
-        const vh = innerHeight || 900;
-        const progress = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / (vh * 1.1)));
-        setSplit(78 - progress * 56);
-      });
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-  }
 
   // Gentle 3D mouse tilt + glare on device stage
   if (stage && matchMedia('(hover:hover) and (pointer:fine)').matches) {
@@ -309,7 +242,7 @@ const PROJECTS = [
   }
 
   selectProject(0);
-  setSplit(50);
+  setSplit(6);
 })();
 
 // one-click copy email button (Suggestion 2)
@@ -331,36 +264,16 @@ if(copyBtn){
   const u=()=>{const m=document.documentElement.scrollHeight-innerHeight;b.style.setProperty('--p',m>0?(scrollY/m).toFixed(4):0)};
   addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 
-// gentle, slower smooth scrolling on desktop mouse wheel (respects reduced motion & locked overlays)
-(()=>{
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if(reduce||!fine)return;
-  let cur=scrollY, target=scrollY, raf=0;
-  const maxY=()=>Math.max(0,document.documentElement.scrollHeight-innerHeight);
-  const tick=()=>{
-    const diff=target-cur;
-    if(Math.abs(diff)<0.5){cur=target;scrollTo({top:cur,behavior:'instant'});raf=0;return}
-    cur+=diff*0.085;
-    scrollTo({top:cur,behavior:'instant'});
-    raf=requestAnimationFrame(tick);
-  };
-  addEventListener('wheel',e=>{
-    if(e.ctrlKey||e.metaKey||document.documentElement.style.overflow==='hidden')return;
-    const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
-    if(!raf)cur=target=scrollY;
-    target=Math.max(0,Math.min(maxY(),target+d*0.58));
-    e.preventDefault();
-    if(!raf)raf=requestAnimationFrame(tick);
-  },{passive:false});
-  addEventListener('scroll',()=>{if(!raf)cur=target=scrollY},{passive:true});
-  addEventListener('resize',()=>{target=Math.min(target,maxY())});
-})();
-
 // nav: active link + mobile menu
-const links=[...document.querySelectorAll('#links a')], burger=document.getElementById('burger'), menu=document.getElementById('links');
-burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',String(o))});
+const links=[...document.querySelectorAll('#links a')], burger=document.getElementById('burger'), menu=document.getElementById('links'), navWrap=document.querySelector('.nav');
+burger.addEventListener('click',e=>{e.stopPropagation();const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',String(o))});
 links.forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+document.addEventListener('click',e=>{
+  if(menu.classList.contains('open')&&navWrap&&!navWrap.contains(e.target)){
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+  }
+});
 const ids=['home','projects','skills','about','contact'];
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const h='#'+e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h))}}),{rootMargin:'-45% 0px -50% 0px'});

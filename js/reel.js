@@ -61,7 +61,15 @@ const paint=()=>{
   queued=0;
   const r=sec.getBoundingClientRect(), h=document.documentElement.clientHeight||innerHeight;
   const mob=innerWidth<=720;
-  const OPEN=mob?0.9:1.15;
+  if(mob){
+    screen.style.webkitClipPath='none';
+    screen.style.clipPath='none';
+    bar.style.opacity=1;
+    bar.style.visibility='visible';
+    if(!saver)v.preload='metadata';
+    return;
+  }
+  const OPEN=1.15;
   const t=-r.top/h, x=clamp((t-.05)/(OPEN-.05)), m=x*x*(3-2*x);
   const now=m>=1&&r.bottom>h*.45;
   if(now!==full){full=now;if(!now)v.pause();else if(!userPaused&&!v.ended)play()}
