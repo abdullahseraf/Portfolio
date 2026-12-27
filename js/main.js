@@ -44,17 +44,17 @@ const PROJECTS = [
   },
   {
     num: "04",
-    title: "Mersal Landing",
+    title: "JS Learning",
     category: "WEB",
     type: "web",
-    img: "assets/projects/mersal-web.png",
-    link: "https://abdullahseraf.github.io/Mersal-Landing/",
-    text: "Arabic-first marketing landing page introducing the Mersal delivery ecosystem.",
-    problem: "Explaining a two-sided delivery platform clearly in seconds.",
-    role: "Web Design & Frontend Dev",
-    result: "Responsive RTL landing page with feature walkthrough & CTAs.",
-    figmaTags: ["Frame / Desktop", "RTL Hero Grid"],
-    techTags: ["HTML5 · CSS3", "JavaScript"]
+    img: "assets/projects/alziro-web.png",
+    link: "https://abdullahseraf.github.io/alziro-js/",
+    text: "Interactive JavaScript learning platform with structured lessons, quizzes and exercises.",
+    problem: "Making core JavaScript concepts approachable for Arabic-speaking beginners.",
+    role: "UI Design & Frontend Development",
+    result: "Structured lessons with interactive quizzes and instant feedback.",
+    figmaTags: ["Frame / Desktop", "Lesson Grid"],
+    techTags: ["JavaScript", "HTML5 · CSS3"]
   },
   {
     num: "05",
@@ -99,14 +99,12 @@ const PROJECTS = [
   const stage = document.getElementById('showcase-stage');
 
   let activeIdx = 0;
-  let splitPct = 6;
+  let splitPct = 12;
 
   const setSplit = pct => {
-    splitPct = Math.max(4, Math.min(95, pct));
+    splitPct = Math.max(8, Math.min(92, pct));
     device.style.setProperty('--split', splitPct.toFixed(1) + '%');
     elDivider.setAttribute('aria-valuenow', String(Math.round(splitPct)));
-    elFloatL.classList.toggle('is-dim', splitPct < 24);
-    elFloatR.classList.toggle('is-dim', splitPct > 78);
   };
 
   const wireframeMarkup = type => type === 'mobile'
@@ -128,19 +126,39 @@ const PROJECTS = [
        </div>`;
 
   const renderNav = () => {
-    elList.innerHTML = PROJECTS.map((p, i) => `
-      <li>
-        <button type="button" class="sc-item-btn${i === activeIdx ? ' on' : ''}" data-idx="${i}">
-          <span>${p.num} ${esc(p.title)}</span>
-        </button>
-      </li>`).join('');
+    if (!elList.children.length) {
+      elList.innerHTML = PROJECTS.map((p, i) => `
+        <li>
+          <button type="button" class="sc-item-btn" data-idx="${i}">
+            <span>${p.num} ${esc(p.title)}</span>
+          </button>
+        </li>`).join('');
+    }
+    [...elList.querySelectorAll('.sc-item-btn')].forEach((b, i) => {
+      const on = i === activeIdx;
+      b.classList.toggle('on', on);
+      if (on) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+
     if (elMobileBar) {
-      elMobileBar.innerHTML = PROJECTS.map((p, i) => `
-        <button type="button" class="sc-m-pill${i === activeIdx ? ' on' : ''}" data-idx="${i}">
-          <b>${p.num}</b><span>${esc(p.title)}</span>
-        </button>`).join('');
+      if (!elMobileBar.children.length) {
+        elMobileBar.innerHTML = PROJECTS.map((p, i) => `
+          <button type="button" class="sc-m-pill" data-idx="${i}">
+            <b>${p.num}</b><span>${esc(p.title)}</span>
+          </button>`).join('');
+      }
+      [...elMobileBar.querySelectorAll('.sc-m-pill')].forEach((b, i) => {
+        const on = i === activeIdx;
+        b.classList.toggle('on', on);
+        if (on) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
       const activePill = elMobileBar.querySelector('.sc-m-pill.on');
-      if (activePill) activePill.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      if (activePill) {
+        const a = activePill.getBoundingClientRect(), bar = elMobileBar.getBoundingClientRect();
+        elMobileBar.scrollBy({ left: a.left - bar.left - (bar.width - a.width) / 2, behavior: 'smooth' });
+      }
     }
     const next = PROJECTS[(activeIdx + 1) % PROJECTS.length];
     elNextLabel.textContent = `NEXT — ${next.title}`;
@@ -242,7 +260,7 @@ const PROJECTS = [
   }
 
   selectProject(0);
-  setSplit(6);
+  setSplit(12);
 })();
 
 // one-click copy email button (Suggestion 2)
@@ -264,19 +282,23 @@ if(copyBtn){
   const u=()=>{const m=document.documentElement.scrollHeight-innerHeight;b.style.setProperty('--p',m>0?(scrollY/m).toFixed(4):0)};
   addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 
+// dynamic copyright year
+const yrEl=document.getElementById('yr');if(yrEl)yrEl.textContent=new Date().getFullYear();
+
 // nav: active link + mobile menu
 const links=[...document.querySelectorAll('#links a')], burger=document.getElementById('burger'), menu=document.getElementById('links'), navWrap=document.querySelector('.nav');
+const closeMenu=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded','false')};
 burger.addEventListener('click',e=>{e.stopPropagation();const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',String(o))});
-links.forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+links.forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('click',e=>{
-  if(menu.classList.contains('open')&&navWrap&&!navWrap.contains(e.target)){
-    menu.classList.remove('open');
-    burger.setAttribute('aria-expanded','false');
-  }
+  if(menu.classList.contains('open')&&navWrap&&!navWrap.contains(e.target))closeMenu();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();burger.focus();}
 });
 const ids=['home','projects','skills','about','contact'];
 if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const h='#'+e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h))}}),{rootMargin:'-45% 0px -50% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const h='#'+e.target.id;links.forEach(a=>{const on=a.getAttribute('href')===h;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');})}}),{rootMargin:'-45% 0px -50% 0px'});
   ids.forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
 }
 

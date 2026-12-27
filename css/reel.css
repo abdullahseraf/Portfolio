@@ -38,9 +38,10 @@
  .reel.motion .reel-screen{clip-path:none!important;-webkit-clip-path:none!important}
  .reel.motion .reel-line,.reel.motion .reel-word,.reel.motion .reel-hint{display:none!important}
  .reel.live .reel-bar{opacity:1!important;visibility:visible!important;justify-content:center;gap:12px 14px;margin-top:16px}
- .reel-chapters{flex-basis:100%;order:-1;gap:4px}
- .reel-ch{font-size:0;min-height:44px;display:flex;align-items:center;padding:12px 0}
- .reel-ch i{margin:0;height:3px;width:100%}
+ .reel-chapters{flex-basis:100%;order:-1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+ .reel-ch{flex:0 0 auto!important;font-size:12px;min-height:44px;display:inline-flex;flex-direction:column;justify-content:center;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#f5f4f1cc}
+ .reel-ch.on{background:rgba(184,153,95,.22);border-color:#b8995f;color:#fff}
+ .reel-ch i{margin:0 0 4px;height:2px;width:100%}
  .reel-btn{min-height:44px;padding:10px 18px;font-size:13px}
  .reel-btn.main{min-width:146px}
 }

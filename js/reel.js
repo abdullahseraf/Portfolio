@@ -13,10 +13,6 @@ const hint=document.createElement('p');hint.className='reel-hint';$('.reel-pin')
 
 const label=()=>soundBtn.textContent=v.ended?'Watch again':v.paused?'Play':v.muted?'Tap for sound':'Mute';
 const play=()=>{v.muted=userMuted;v.play().catch(e=>{if(e.name==='NotAllowedError'){v.muted=true;v.play().catch(()=>{})}})};
-const prime=e=>{removeEventListener('click',prime,true);removeEventListener('keydown',prime,true);
-  if(v.paused){v.muted=false;v.play().catch(()=>{});v.pause()}
-  else if(v.muted&&!userMuted){v.muted=false;e.stopPropagation()}};
-addEventListener('click',prime,true);addEventListener('keydown',prime,true);
 const withSound=restart=>{userPaused=false;userMuted=false;if(restart||v.ended)v.currentTime=0;play();label()};
 
 const chapters=CH.map(([name,start],i)=>{
