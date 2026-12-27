@@ -26,8 +26,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdullah Seraf","jobTitle":"Web Designer & Developer","url":"https://abdullahseraf.github.io/Portfolio/","email":"mailto:abdullahseraf20@gmail.com","sameAs":["https://github.com/abdullahseraf","https://www.linkedin.com/in/abdullah-seraf-761bb6325/","https://x.com/AbdullahSeraf"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap"></noscript>
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/reel.css">
@@ -124,23 +124,70 @@
 </header>
 
 <section class="featured" id="projects">
-  <div class="inner">
-    <div class="sec-head">
-      <div class="heading">
-        <p class="kicker">WORK</p>
-        <h2>Selected projects</h2>
-        <p class="lead">Apps, websites and UI designs I have made.</p>
+  <div class="inner showcase">
+    <div class="showcase-head">
+      <div>
+        <p class="kicker">SELECTED WORK · 01 — 06</p>
+        <h2>I design it. Then I build it.</h2>
       </div>
-      <a class="btn-light" href="#all-projects" id="toggle"><span>All Projects</span><b class="circ dark">→</b></a>
+      <p class="showcase-sub" dir="rtl" lang="ar">السكرول يحوّل التصميم لمنتج، والزائر بيقدر يسحب الخط بإيده</p>
     </div>
-    <div class="filters" id="project-filters" role="group" aria-label="Filter projects">
-      <button type="button" class="flt on" data-filter="all">All</button>
-      <button type="button" class="flt" data-filter="mobile">Mobile</button>
-      <button type="button" class="flt" data-filter="web">Web</button>
-      <button type="button" class="flt" data-filter="design">UI/UX</button>
+
+    <div class="showcase-mobile-bar" id="sc-mobile-bar" aria-label="Quick project switcher"></div>
+
+    <div class="showcase-grid" id="showcase-grid">
+      <div class="showcase-meta" id="showcase-meta">
+        <p class="kicker" id="sc-kicker">01 · MOBILE APP</p>
+        <h3 class="sc-title" id="sc-title">Mersal</h3>
+        <p class="sc-desc" id="sc-desc"></p>
+        <dl class="sc-specs" id="sc-specs">
+          <div class="sc-spec"><dt>PROBLEM</dt><dd id="sc-problem"></dd></div>
+          <div class="sc-spec"><dt>ROLE</dt><dd id="sc-role"></dd></div>
+          <div class="sc-spec"><dt>RESULT</dt><dd id="sc-result"></dd></div>
+        </dl>
+        <a class="sc-link" id="sc-link" href="#" target="_blank" rel="noopener"><span>View Live Project</span><span class="arrow">↗</span></a>
+      </div>
+
+      <div class="showcase-stage" id="showcase-stage">
+        <span class="sc-watermark" id="sc-watermark" aria-hidden="true">01</span>
+
+        <div class="sc-float-left" id="sc-float-left" aria-hidden="true"></div>
+        <div class="sc-float-right" id="sc-float-right" aria-hidden="true"></div>
+        <span class="sc-live-badge" id="sc-live-badge"><i class="live-dot"></i><span>LIVE</span></span>
+
+        <div class="sc-device is-mobile" id="sc-device" style="--split:50%">
+          <span class="sc-hw-btn l1" aria-hidden="true"></span>
+          <span class="sc-hw-btn l2" aria-hidden="true"></span>
+          <span class="sc-hw-btn r1" aria-hidden="true"></span>
+          <div class="sc-chrome-top">
+            <span class="sc-notch" aria-hidden="true"><i class="sc-cam"></i></span>
+            <div class="sc-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="sc-url-bar" id="sc-url-bar" aria-hidden="true">abdullahseraf.github.io</span>
+          </div>
+          <div class="sc-viewport" id="sc-viewport">
+            <img class="sc-shot" id="sc-shot" src="assets/projects/mersal-app.png" alt="Mersal live screenshot" draggable="false">
+            <div class="sc-wireframe" id="sc-wireframe" aria-hidden="true"></div>
+            <div class="sc-glare" id="sc-glare" aria-hidden="true"></div>
+            <div class="sc-divider" id="sc-divider" role="slider" tabindex="0" aria-label="Compare wireframe and live product" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+              <span class="sc-node top"></span>
+              <span class="sc-handle" aria-hidden="true">⇆</span>
+              <span class="sc-node bot"></span>
+            </div>
+            <span class="sc-home-bar" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="showcase-nav" aria-label="Project list">
+        <ul class="sc-list" id="sc-list"></ul>
+        <button type="button" class="sc-next" id="sc-next">
+          <span id="sc-next-label">NEXT — TaskMind</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+      </nav>
     </div>
-    <div class="cards" id="featured-cards"></div>
-    <div class="cards more" id="all-projects"></div>
+
+    <div class="showcase-steps" id="sc-steps" dir="rtl" lang="ar"></div>
   </div>
 </section>
 

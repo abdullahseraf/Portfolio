@@ -1,74 +1,316 @@
-// Projects (from https://abdullahseraf.github.io/Portfolio/). Featured = first three, as in the Figma design.
+// Interactive Wireframe-to-Product Showcase
 const PROJECTS = [
- {title:"Mersal",cat:"mobile design",badge:"Mobile App · Figma",img:"assets/mersal-1.webp",radius:20,g:["#f0efec","#c8c9cc"],link:"https://abdullahseraf.github.io/Mersal-Landing/",
-  text:"Delivery app that matches a sender with the nearest courier. Arabic-first RTL interface, plus a landing page and a promo video.",tags:["Figma","UI/UX","Arabic RTL"]},
- {title:"TaskMind",cat:"mobile",badge:"Mobile App",img:"assets/Taskmind.webp",g:["#f4eadb","#d8c3a5"],link:"",
-  text:"Mobile app for goals, tasks and daily planning, with AI suggestions.",tags:["React Native","Expo","TypeScript"]},
- {title:"Ajir",cat:"mobile",badge:"Google Play",img:"assets/Ajir.webp",g:["#ededeb","#b9babd"],link:"https://play.google.com/store/apps/details?id=com.anonymous.ajir&pli=1",
-  text:"Prayer times by location, adhkar and Quran pages, with tracking and notifications.",tags:["React Native","Firebase","Adhan"]},
- {title:"Nike Store",cat:"web",device:"laptop",badge:"Web Project",img:"assets/nike.webp",g:["#f0efec","#c8c9cc"],link:"https://abdullahseraf.github.io/Nike-Store/",
-  text:"Landing page for a shoe store, built with plain HTML, CSS and JavaScript.",tags:["HTML5","CSS3","JavaScript"]},
- {title:"Weather App",cat:"web",device:"laptop",badge:"Web Project",img:"assets/weather.webp",g:["#f4eadb","#d8c3a5"],link:"https://abdullahseraf.github.io/weather-app/",
-  text:"Weather dashboard with current conditions and city search.",tags:["JavaScript","Weather API","CSS3"]},
- {title:"Adidas Concept",cat:"web",device:"laptop",badge:"Web Project",img:"assets/adidas-hero.webp",g:["#ededeb","#b9babd"],link:"https://abdullahseraf.github.io/Adidas/",
-  text:"Landing page concept for Adidas: hero sections, streetwear picks and responsive product cards.",tags:["HTML5","CSS3","Responsive"]},
- {title:"نبض الحروف",cat:"design",device:"laptop",badge:"Figma UI/UX",img:"assets/nabdh-1.webp",g:["#f0efec","#c8c9cc"],link:"",
-  text:"UI design for an Arabic poetry platform: poets and their works.",tags:["Figma","UI/UX","Arabic Typography"]},
- {title:"FitNest Store",cat:"design",device:"laptop",badge:"Figma UI/UX",img:"assets/fitnest.webp",g:["#f4eadb","#d8c3a5"],link:"",
-  text:"Sports store UI and full UX flow, prototyped in Figma.",tags:["Figma","UI/UX","E-Commerce"]},
- {title:"Password Generator",cat:"web",device:"laptop",badge:"Web Project",img:"assets/pasword.webp",g:["#ededeb","#b9babd"],link:"https://abdullahseraf.github.io/Password-Generator/",
-  text:"Password generator with adjustable options and one-click copy.",tags:["JavaScript","Web Crypto","CSS3"]},
- {title:"Portfolio Showcase",cat:"web",device:"laptop",badge:"Web Project",img:"assets/portfolio-showcase.webp",g:["#f0efec","#c8c9cc"],link:"https://abdullahseraf.github.io/Portfolio-v2/",
-  text:"Portfolio site for a web developer: services, testimonials and projects.",tags:["HTML5","CSS3","JavaScript"]},
- {title:"JS Learning Platform",cat:"web",device:"laptop",badge:"Web Platform",img:"assets/alziro-3.webp",g:["#f4eadb","#d8c3a5"],link:"https://abdullahseraf.github.io/alziro-js/",
-  text:"Platform for learning JavaScript with lessons, quizzes and exercises.",tags:["JavaScript","HTML5","Quizzes"]}
-];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function card(p){
-  const tag=p.link?'a':'div', href=p.link?` href="${p.link}" target="_blank" rel="noopener"`:'';
-  const laptop=p.device==='laptop';
-  const frame=laptop
-    ? `<div class="laptop"><div class="screen"><img src="${p.img}" alt="${esc(p.title)} screenshot" loading="lazy" decoding="async"></div><div class="base"></div></div>`
-    : `<div class="device"${p.radius?` style="border-radius:${p.radius}px"`:''}><img src="${p.img}" alt="${esc(p.title)} screenshot" loading="lazy" decoding="async"></div>`;
-  const arrow=p.link?'<span class="go" aria-hidden="true">↗</span>':'';
-  return `<${tag} class="card${p.link?'':' no-link'}"${href}>
-    <div class="visual${laptop?' is-laptop':''}" style="--g1:${p.g[0]};--g2:${p.g[1]}">
-      <i class="v-ring"><b class="v-sphere"></b></i>
-      ${frame}
-      <span class="badge-pill">${esc(p.badge)}</span>
-    </div>
-    <div class="info">
-      <div class="title-row"><h3>${esc(p.title)}</h3>${arrow}</div>
-      <p>${esc(p.text)}</p>
-      ${[['Problem',p.problem],['My role',p.role],['Result',p.result]].filter(x=>x[1]).map(([k,v])=>`<p class="case"><b>${k}:</b> ${esc(v)}</p>`).join('')}
-      <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-    </div></${tag}>`;
-}
-const featBox=document.getElementById('featured-cards'), more=document.getElementById('all-projects'), tg=document.getElementById('toggle');
-const filterBtns=[...document.querySelectorAll('#project-filters .flt')];
-const renderProjects=(filter='all',reveal=false)=>{
-  const list=filter==='all'?PROJECTS:PROJECTS.filter(p=>(p.cat||'').split(' ').includes(filter));
-  if(filter==='all'){
-    featBox.classList.remove('is-filtered');
-    featBox.innerHTML=list.slice(0,3).map(card).join('');
-    more.innerHTML=list.slice(3).map(card).join('');
-    tg.style.display='';
-  }else{
-    featBox.classList.add('is-filtered');
-    featBox.innerHTML=list.map(card).join('');
-    more.innerHTML='';
-    more.classList.remove('open');
-    tg.querySelector('span').textContent='All Projects';
-    tg.style.display='none';
+  {
+    num: "01",
+    title: "Mersal",
+    category: "MOBILE APP",
+    type: "mobile",
+    img: "assets/projects/mersal-app.png",
+    link: "https://abdullahseraf.github.io/Mersal-Landing/",
+    text: "Delivery app matching senders with the nearest courier through an Arabic-first RTL experience.",
+    problem: "Coordinating local deliveries without clear live status or courier matching.",
+    role: "UI/UX Design & Mobile Frontend",
+    result: "Full Arabic RTL app flow, landing page & admin dashboard.",
+    figmaTags: ["Frame / Home", "Auto layout · 16", "Courier Card"],
+    techTags: ["React Native", "Expo · TypeScript"]
+  },
+  {
+    num: "02",
+    title: "TaskMind",
+    category: "MOBILE APP",
+    type: "mobile",
+    img: "assets/projects/taskmind-app.png",
+    link: "",
+    text: "Goals, tasks and daily planning, with AI suggestions.",
+    problem: "Users overwhelmed by scattered to-do lists and unclear daily priorities.",
+    role: "Product Design & Full-Stack Mobile",
+    result: "AI-assisted daily planner with focus timer & habit tracking.",
+    figmaTags: ["Frame / Home", "Auto layout · 16", "Task Card"],
+    techTags: ["React Native", "Expo · TypeScript"]
+  },
+  {
+    num: "03",
+    title: "Ajir",
+    category: "MOBILE APP",
+    type: "mobile",
+    img: "assets/projects/ajir-app.png",
+    link: "https://play.google.com/store/apps/details?id=com.anonymous.ajir&pli=1",
+    text: "Prayer times by location, adhkar and Quran pages with daily tracking.",
+    problem: "Keeping daily worship habits consistent in one calm, distraction-free app.",
+    role: "UI/UX Design & React Native Dev",
+    result: "Published on Google Play with prayer tracker, Quran & Adhkar.",
+    figmaTags: ["Frame / Prayers", "Auto layout · 12", "Tracker Row"],
+    techTags: ["React Native", "Firebase · Adhan"]
+  },
+  {
+    num: "04",
+    title: "Nike Store",
+    category: "WEB",
+    type: "web",
+    img: "assets/projects/nike-web.png",
+    link: "https://abdullahseraf.github.io/Nike-Store/",
+    text: "Landing page for a shoe store, built with plain HTML, CSS and JavaScript.",
+    problem: "Turning a static product showcase into a bold, interactive storefront.",
+    role: "UI Design & Frontend Development",
+    result: "High-contrast hero showcase with interactive product selection.",
+    figmaTags: ["Frame / Desktop", "Hero Section"],
+    techTags: ["HTML5 · CSS3", "JavaScript"]
+  },
+  {
+    num: "05",
+    title: "Mersal Landing",
+    category: "WEB",
+    type: "web",
+    img: "assets/projects/mersal-web.png",
+    link: "https://abdullahseraf.github.io/Mersal-Landing/",
+    text: "Arabic-first marketing landing page introducing the Mersal delivery ecosystem.",
+    problem: "Explaining a two-sided delivery platform clearly in seconds.",
+    role: "Web Design & Frontend Dev",
+    result: "Responsive RTL landing page with feature walkthrough & CTAs.",
+    figmaTags: ["Frame / Desktop", "RTL Hero Grid"],
+    techTags: ["HTML5 · CSS3", "JavaScript"]
+  },
+  {
+    num: "06",
+    title: "Adidas Concept",
+    category: "WEB",
+    type: "web",
+    img: "assets/projects/adidas-web.png",
+    link: "https://abdullahseraf.github.io/Adidas/",
+    text: "Streetwear landing page concept with bold typography and responsive product cards.",
+    problem: "Presenting seasonal drops with fast visual hierarchy across screen sizes.",
+    role: "UI Concept & Frontend Dev",
+    result: "Clean responsive grid with smooth hover states & card layout.",
+    figmaTags: ["Frame / Desktop", "Product Grid"],
+    techTags: ["HTML5 · CSS3", "Responsive"]
   }
-  if(reveal)[...featBox.querySelectorAll('.card'),...more.querySelectorAll('.card')].forEach(c=>c.classList.add('rv','in'));
-};
-renderProjects('all',false);
-filterBtns.forEach(btn=>btn.addEventListener('click',()=>{
-  filterBtns.forEach(b=>b.classList.toggle('on',b===btn));
-  renderProjects(btn.dataset.filter,true);
-}));
-tg.addEventListener('click',e=>{e.preventDefault();const o=more.classList.toggle('open');tg.querySelector('span').textContent=o?'Show Less':'All Projects';if(o)more.scrollIntoView({behavior:'smooth',block:'nearest'})});
+];
+
+(() => {
+  const device = document.getElementById('sc-device');
+  if (!device) return;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const elKicker = document.getElementById('sc-kicker');
+  const elTitle = document.getElementById('sc-title');
+  const elDesc = document.getElementById('sc-desc');
+  const elProblem = document.getElementById('sc-problem');
+  const elRole = document.getElementById('sc-role');
+  const elResult = document.getElementById('sc-result');
+  const elLink = document.getElementById('sc-link');
+  const elWatermark = document.getElementById('sc-watermark');
+  const elFloatL = document.getElementById('sc-float-left');
+  const elFloatR = document.getElementById('sc-float-right');
+  const elShot = document.getElementById('sc-shot');
+  const elWire = document.getElementById('sc-wireframe');
+  const elDivider = document.getElementById('sc-divider');
+  const elViewport = document.getElementById('sc-viewport');
+  const elList = document.getElementById('sc-list');
+  const elNext = document.getElementById('sc-next');
+  const elNextLabel = document.getElementById('sc-next-label');
+  const elSteps = document.getElementById('sc-steps');
+  const elUrlBar = document.getElementById('sc-url-bar');
+  const elMobileBar = document.getElementById('sc-mobile-bar');
+  const stage = document.getElementById('showcase-stage');
+  const section = document.getElementById('projects');
+
+  let activeIdx = 0;
+  let splitPct = 50;
+  let userOverrodeSplit = false;
+
+  const setSplit = pct => {
+    splitPct = Math.max(5, Math.min(95, pct));
+    device.style.setProperty('--split', splitPct.toFixed(1) + '%');
+    elDivider.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+    elFloatL.classList.toggle('is-dim', splitPct < 24);
+    elFloatR.classList.toggle('is-dim', splitPct > 78);
+    const stepIdx = splitPct > 68 ? 0 : splitPct < 32 ? 2 : 1;
+    elSteps.querySelectorAll('.sc-step-card').forEach((c, i) => c.classList.toggle('on', i === stepIdx));
+  };
+
+  const wireframeMarkup = type => type === 'mobile'
+    ? `<div class="wf-bar"><span class="wf-pill" style="width:46%"></span><span class="wf-dot"></span></div>
+       <div class="wf-box wf-hero wf-skel"><span class="wf-line w70"></span><span class="wf-line w45"></span><span class="wf-pill" style="width:52%;margin-top:auto"></span></div>
+       <div class="wf-row"><div class="wf-box wf-card wf-skel"><span class="wf-line w45"></span><span class="wf-line w70"></span></div><div class="wf-box wf-card wf-skel"><span class="wf-line w45"></span><span class="wf-line w70"></span></div></div>
+       <div class="wf-box wf-list wf-skel"><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
+       <div class="wf-box wf-list wf-skel"><span class="wf-line w70"></span><span class="wf-line w45"></span></div>
+       <div class="wf-box wf-nav"><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span></div>`
+    : `<div class="wf-bar"><span class="wf-pill" style="width:74px"></span><span class="wf-pill" style="width:156px"></span><span class="wf-dot"></span></div>
+       <div class="wf-web-hero">
+         <div class="wf-web-copy">
+           <span class="wf-pill" style="width:62%"></span>
+           <div class="wf-box wf-skel" style="height:48px"><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
+           <div class="wf-box wf-skel" style="height:30px;width:82%"><span class="wf-line w70"></span></div>
+           <span class="wf-pill" style="width:98px;height:24px;margin-top:6px"></span>
+         </div>
+         <div class="wf-web-circle"><span class="wf-cross"></span></div>
+       </div>`;
+
+  const stepsMarkup = type => {
+    const isWeb = type === 'web';
+    const items = isWeb
+      ? [
+          { t: "١ · فريم", d: "المخطط بيظهر قسم قسم", split: 86, cls: "is-web" },
+          { t: "٢ · البناء", d: "الخط الذهبي يمسح، وبعدين الصفحة بتنزل جوّا المتصفح", split: 50, cls: "is-web split" },
+          { t: "٣ · متجاوب", d: "المتصفح بيضيق لموبايل، وبعدين المشروع التالي", split: 10, cls: "" }
+        ]
+      : [
+          { t: "١ · فريم", d: "الطبقات والقياسات بتظهر وحدة وحدة", split: 86, cls: "" },
+          { t: "٢ · البناء", d: "الخط الذهبي يمسح، وملاحظات فيغما تتبدل بالتقنيات", split: 50, cls: "split" },
+          { t: "٣ · منتج حي", d: "الجهاز بيميل بنعومة مع الماوس، وبعدين المشروع التالي", split: 10, cls: "live" }
+        ];
+    return items.map((s, idx) => `
+      <button type="button" class="sc-step-card${idx === 1 ? ' on' : ''}" data-split="${s.split}">
+        <div class="sc-step-copy">
+          <h4>${s.t}</h4>
+          <p>${s.d}</p>
+        </div>
+        <div class="sc-mini ${s.cls}" aria-hidden="true">
+          <span class="sc-mini-bar"></span>
+          <span class="sc-mini-box"></span>
+          ${s.cls.includes('split') || s.cls === 'live' ? '<span class="sc-mini-dark"></span>' : ''}
+        </div>
+      </button>`).join('');
+  };
+
+  const renderNav = () => {
+    elList.innerHTML = PROJECTS.map((p, i) => `
+      <li>
+        <button type="button" class="sc-item-btn${i === activeIdx ? ' on' : ''}" data-idx="${i}">
+          <span>${p.num} ${esc(p.title)}</span>
+        </button>
+      </li>`).join('');
+    if (elMobileBar) {
+      elMobileBar.innerHTML = PROJECTS.map((p, i) => `
+        <button type="button" class="sc-m-pill${i === activeIdx ? ' on' : ''}" data-idx="${i}">
+          <b>${p.num}</b><span>${esc(p.title)}</span>
+        </button>`).join('');
+      const activePill = elMobileBar.querySelector('.sc-m-pill.on');
+      if (activePill) activePill.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }
+    const next = PROJECTS[(activeIdx + 1) % PROJECTS.length];
+    elNextLabel.textContent = `NEXT — ${next.title}`;
+  };
+
+  const selectProject = idx => {
+    activeIdx = (idx + PROJECTS.length) % PROJECTS.length;
+    const p = PROJECTS[activeIdx];
+    elKicker.textContent = `${p.num} · ${p.category}`;
+    elTitle.textContent = p.title;
+    elDesc.textContent = p.text;
+    elProblem.textContent = p.problem;
+    elRole.textContent = p.role;
+    elResult.textContent = p.result;
+    elWatermark.textContent = p.num;
+
+    if (p.link) {
+      elLink.href = p.link;
+      elLink.classList.remove('is-hidden');
+    } else {
+      elLink.classList.add('is-hidden');
+    }
+
+    device.classList.add('is-switching');
+    setTimeout(() => device.classList.remove('is-switching'), 220);
+
+    device.classList.toggle('is-mobile', p.type === 'mobile');
+    device.classList.toggle('is-web', p.type === 'web');
+    if (elUrlBar) {
+      elUrlBar.textContent = p.link ? p.link.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'abdullahseraf.github.io';
+    }
+    elShot.src = p.img;
+    elShot.alt = `${p.title} live screenshot`;
+    elWire.innerHTML = wireframeMarkup(p.type);
+
+    const icons = ["▢", "✦", "◈"];
+    elFloatL.innerHTML = p.figmaTags.map((t, i) => `<span class="sc-pill"><i class="ic">${icons[i % icons.length]}</i>${esc(t)}</span>`).join('');
+    elFloatR.innerHTML = p.techTags.map(t => `<span class="sc-pill">${esc(t)}</span>`).join('');
+    elSteps.innerHTML = stepsMarkup(p.type);
+    setSplit(splitPct);
+    renderNav();
+  };
+
+  elList.addEventListener('click', e => {
+    const btn = e.target.closest('.sc-item-btn');
+    if (btn) selectProject(Number(btn.dataset.idx));
+  });
+  if (elMobileBar) {
+    elMobileBar.addEventListener('click', e => {
+      const btn = e.target.closest('.sc-m-pill');
+      if (btn) selectProject(Number(btn.dataset.idx));
+    });
+  }
+  elNext.addEventListener('click', () => selectProject(activeIdx + 1));
+  elSteps.addEventListener('click', e => {
+    const card = e.target.closest('.sc-step-card');
+    if (!card) return;
+    userOverrodeSplit = true;
+    setSplit(Number(card.dataset.split));
+  });
+
+  // Pointer drag on split handle
+  let dragging = false;
+  const updateFromClientX = clientX => {
+    const r = elViewport.getBoundingClientRect();
+    if (!r.width) return;
+    userOverrodeSplit = true;
+    setSplit(((clientX - r.left) / r.width) * 100);
+  };
+  elDivider.addEventListener('pointerdown', e => {
+    dragging = true;
+    elDivider.classList.add('dragging');
+    elDivider.setPointerCapture(e.pointerId);
+    updateFromClientX(e.clientX);
+  });
+  elDivider.addEventListener('pointermove', e => {
+    if (dragging) updateFromClientX(e.clientX);
+  });
+  const stopDrag = () => {
+    dragging = false;
+    elDivider.classList.remove('dragging');
+  };
+  elDivider.addEventListener('pointerup', stopDrag);
+  elDivider.addEventListener('pointercancel', stopDrag);
+  elDivider.addEventListener('keydown', e => {
+    userOverrodeSplit = true;
+    if (e.key === 'ArrowLeft') setSplit(splitPct - 5);
+    if (e.key === 'ArrowRight') setSplit(splitPct + 5);
+  });
+
+  // Scroll-driven wireframe -> product reveal when user hasn't manually dragged
+  if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let sTick = 0;
+    const onScroll = () => {
+      if (sTick || userOverrodeSplit || dragging) return;
+      sTick = requestAnimationFrame(() => {
+        sTick = 0;
+        const r = section.getBoundingClientRect();
+        const vh = innerHeight || 900;
+        const progress = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / (vh * 1.1)));
+        setSplit(78 - progress * 56);
+      });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Gentle 3D mouse tilt + glare on device stage
+  if (stage && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    stage.addEventListener('pointermove', e => {
+      if (dragging) return;
+      const r = stage.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      device.style.transform = `rotateY(${(nx * 8).toFixed(2)}deg) rotateX(${(-ny * 6).toFixed(2)}deg)`;
+      device.style.setProperty('--gx', `${((nx + 0.5) * 100).toFixed(1)}%`);
+      device.style.setProperty('--gy', `${((ny + 0.5) * 100).toFixed(1)}%`);
+    });
+    stage.addEventListener('pointerleave', () => {
+      device.style.transform = '';
+    });
+  }
+
+  selectProject(0);
+  setSplit(50);
+})();
 
 // one-click copy email button (Suggestion 2)
 const copyBtn=document.getElementById('copy-email');
