@@ -12,7 +12,12 @@ const PROJECTS = [
     role: "UI/UX Design & Mobile Frontend",
     result: "Full Arabic RTL app flow, landing page & admin dashboard.",
     figmaTags: ["Frame / Home", "Auto layout · 16", "Courier Card"],
-    techTags: ["React Native", "Expo · TypeScript"]
+    techTags: ["React Native", "Expo · TypeScript"],
+    aura: "rgba(15,118,110,.28)",
+    screens: [
+      { label: "Home", img: "assets/projects/mersal-app.png" },
+      { label: "Orders", img: "assets/projects/mersal-orders.png" }
+    ]
   },
   {
     num: "02",
@@ -26,7 +31,12 @@ const PROJECTS = [
     role: "Product Design & Full-Stack Mobile",
     result: "AI-assisted daily planner with focus timer & habit tracking.",
     figmaTags: ["Frame / Home", "Auto layout · 16", "Task Card"],
-    techTags: ["React Native", "Expo · TypeScript"]
+    techTags: ["React Native", "Expo · TypeScript"],
+    aura: "rgba(14,165,233,.28)",
+    screens: [
+      { label: "Dashboard", img: "assets/projects/taskmind-app.png" },
+      { label: "AI Coach", img: "assets/projects/taskmind-ai.png" }
+    ]
   },
   {
     num: "03",
@@ -40,7 +50,13 @@ const PROJECTS = [
     role: "UI/UX Design & React Native Dev",
     result: "Published on Google Play with prayer tracker, Quran & Adhkar.",
     figmaTags: ["Frame / Prayers", "Auto layout · 12", "Tracker Row"],
-    techTags: ["React Native", "Firebase · Adhan"]
+    techTags: ["React Native", "Firebase · Adhan"],
+    aura: "rgba(180,83,9,.26)",
+    screens: [
+      { label: "Prayers", img: "assets/projects/ajir-app.png" },
+      { label: "Azkar", img: "assets/projects/ajir-azkar.png" },
+      { label: "Home", img: "assets/projects/ajir-home.png" }
+    ]
   },
   {
     num: "04",
@@ -54,7 +70,8 @@ const PROJECTS = [
     role: "UI Design & Frontend Development",
     result: "Structured lessons with interactive quizzes and instant feedback.",
     figmaTags: ["Frame / Desktop", "Lesson Grid"],
-    techTags: ["JavaScript", "HTML5 · CSS3"]
+    techTags: ["JavaScript", "HTML5 · CSS3"],
+    aura: "rgba(16,185,129,.25)"
   },
   {
     num: "05",
@@ -68,7 +85,53 @@ const PROJECTS = [
     role: "UI Concept & Frontend Dev",
     result: "Clean responsive grid with smooth hover states & card layout.",
     figmaTags: ["Frame / Desktop", "Product Grid"],
-    techTags: ["HTML5 · CSS3", "Responsive"]
+    techTags: ["HTML5 · CSS3", "Responsive"],
+    aura: "rgba(23,23,23,.2)"
+  },
+  {
+    num: "06",
+    title: "Portfolio v2",
+    category: "WEB",
+    type: "web",
+    img: "assets/projects/portfolio-web.png",
+    link: "https://abdullahseraf.github.io/Portfolio-v2/",
+    text: "Developer portfolio showcasing services, client testimonials and interactive projects.",
+    problem: "Presenting freelance services and previous work in one cohesive layout.",
+    role: "Design & Frontend Development",
+    result: "Responsive personal site with structured sections and smooth navigation.",
+    figmaTags: ["Frame / Desktop", "Service Grid"],
+    techTags: ["HTML5 · CSS3", "JavaScript"],
+    aura: "rgba(99,102,241,.24)"
+  },
+  {
+    num: "07",
+    title: "Password Gen",
+    category: "WEB TOOL",
+    type: "web",
+    img: "assets/projects/password-web.png",
+    link: "https://abdullahseraf.github.io/Password-Generator/",
+    text: "Secure password generator with customizable length, character sets and instant copy.",
+    problem: "Generating strong, memorable passwords quickly without bloated tools.",
+    role: "UI Design & JavaScript Dev",
+    result: "Lightweight client-side tool using Web Crypto with one-click copy.",
+    figmaTags: ["Frame / Card", "Controls"],
+    techTags: ["JavaScript", "Web Crypto · CSS3"],
+    aura: "rgba(184,153,95,.26)"
+  },
+  {
+    num: "08",
+    title: "Weather App",
+    category: "WEB APP",
+    type: "web",
+    img: "assets/projects/weather-web.png",
+    link: "https://abdullahseraf.github.io/weather-app/",
+    text: "Live weather dashboard with city search, temperature metrics and clean forecast cards.",
+    problem: "Displaying real-time weather conditions clearly without visual clutter.",
+    role: "UI Design & API Integration",
+    result: "Fast city lookup with dynamic condition icons and responsive layout.",
+    figmaTags: ["Frame / Desktop", "Weather Card"],
+    techTags: ["JavaScript", "Weather API · CSS3"],
+    aura: "rgba(56,189,248,.26)"
   }
 ];
 
@@ -96,6 +159,12 @@ const PROJECTS = [
   const elUrlBar = document.getElementById('sc-url-bar');
   const elMobileBar = document.getElementById('sc-mobile-bar');
   const elLiveBadge = document.getElementById('sc-live-badge');
+  const elTechRow = document.getElementById('sc-tech-row');
+  const elPrevBtn = document.getElementById('sc-prev-btn');
+  const elNextBtn = document.getElementById('sc-next-btn');
+  const elModeSwitch = document.getElementById('sc-mode-switch');
+  const elScreenTabs = document.getElementById('sc-screen-tabs');
+  const elCaseBtn = document.getElementById('sc-case-btn');
   const stage = document.getElementById('showcase-stage');
 
   let activeIdx = 0;
@@ -105,6 +174,10 @@ const PROJECTS = [
     splitPct = Math.max(8, Math.min(92, pct));
     device.style.setProperty('--split', splitPct.toFixed(1) + '%');
     elDivider.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+    if (elModeSwitch) {
+      const modeIdx = splitPct < 30 ? 0 : splitPct > 70 ? 2 : 1;
+      [...elModeSwitch.querySelectorAll('.sc-mode-btn')].forEach((b, i) => b.classList.toggle('on', i === modeIdx));
+    }
   };
 
   const wireframeMarkup = type => type === 'mobile'
@@ -200,9 +273,68 @@ const PROJECTS = [
     const icons = ["▢", "✦", "◈"];
     elFloatL.innerHTML = p.figmaTags.map((t, i) => `<span class="sc-pill"><i class="ic">${icons[i % icons.length]}</i>${esc(t)}</span>`).join('');
     elFloatR.innerHTML = p.techTags.map(t => `<span class="sc-pill">${esc(t)}</span>`).join('');
+    if (elTechRow) {
+      elTechRow.innerHTML = p.techTags.map(t => `<span class="sc-tech-chip">${esc(t)}</span>`).join('');
+    }
+    if (stage && p.aura) stage.style.setProperty('--aura', p.aura);
+    if (elScreenTabs) {
+      if (p.screens && p.screens.length > 1) {
+        elScreenTabs.classList.remove('is-hidden');
+        elScreenTabs.innerHTML = p.screens.map((s, idx) => `<button type="button" class="sc-scr-btn${idx === 0 ? ' on' : ''}" data-src="${s.img}" role="tab" aria-selected="${idx === 0}">${esc(s.label)}</button>`).join('');
+      } else {
+        elScreenTabs.classList.add('is-hidden');
+        elScreenTabs.innerHTML = '';
+      }
+    }
     setSplit(splitPct);
     renderNav();
   };
+
+  if (elScreenTabs) {
+    elScreenTabs.addEventListener('click', e => {
+      const btn = e.target.closest('.sc-scr-btn');
+      if (!btn) return;
+      elShot.src = btn.dataset.src;
+      [...elScreenTabs.querySelectorAll('.sc-scr-btn')].forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+    });
+  }
+
+  // Case study drawer
+  const drawer = document.getElementById('sc-drawer');
+  const drClose = document.getElementById('sc-drawer-close');
+  const drBackdrop = document.getElementById('sc-drawer-backdrop');
+  const openDrawer = () => {
+    if (!drawer) return;
+    const p = PROJECTS[activeIdx];
+    document.getElementById('dr-kicker').textContent = `${p.num} · ${p.category}`;
+    document.getElementById('dr-title').textContent = p.title;
+    document.getElementById('dr-desc').textContent = p.text;
+    document.getElementById('dr-problem').textContent = p.problem;
+    document.getElementById('dr-role').textContent = p.role;
+    document.getElementById('dr-result').textContent = p.result;
+    const imgs = (p.screens && p.screens.length ? p.screens.map(s => s.img) : [p.img]);
+    document.getElementById('dr-gallery').innerHTML = imgs.map(src => `<img src="${src}" alt="${esc(p.title)} screen">`).join('');
+    document.getElementById('dr-tags').innerHTML = [...p.figmaTags, ...p.techTags].map(t => `<span>${esc(t)}</span>`).join('');
+    const drLive = document.getElementById('dr-live');
+    if (p.link) { drLive.href = p.link; drLive.classList.remove('is-hidden'); } else drLive.classList.add('is-hidden');
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drClose?.focus();
+  };
+  const closeDrawer = () => {
+    if (!drawer || !drawer.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    elCaseBtn?.focus();
+  };
+  elCaseBtn?.addEventListener('click', openDrawer);
+  drClose?.addEventListener('click', closeDrawer);
+  drBackdrop?.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
   elList.addEventListener('click', e => {
     const btn = e.target.closest('.sc-item-btn');
@@ -215,6 +347,34 @@ const PROJECTS = [
     });
   }
   elNext.addEventListener('click', () => selectProject(activeIdx + 1));
+  if (elPrevBtn) elPrevBtn.addEventListener('click', () => selectProject(activeIdx - 1));
+  if (elNextBtn) elNextBtn.addEventListener('click', () => selectProject(activeIdx + 1));
+  if (elModeSwitch) {
+    elModeSwitch.addEventListener('click', e => {
+      const btn = e.target.closest('.sc-mode-btn');
+      if (btn) setSplit(Number(btn.dataset.split));
+    });
+  }
+
+  // Swipe left/right on mobile stage to switch projects
+  if (stage) {
+    let sx = 0, sy = 0, swiping = false;
+    stage.addEventListener('touchstart', e => {
+      if (e.target.closest('#sc-divider') || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      swiping = true;
+    }, { passive: true });
+    stage.addEventListener('touchend', e => {
+      if (!swiping || !e.changedTouches.length) return;
+      swiping = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        selectProject(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+      }
+    }, { passive: true });
+  }
 
   // Pointer drag on split handle
   let dragging = false;
@@ -260,7 +420,23 @@ const PROJECTS = [
   }
 
   selectProject(0);
-  setSplit(12);
+
+  const featuredSec = document.getElementById('projects');
+  if (featuredSec && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setSplit(82);
+    const scIo = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      scIo.disconnect();
+      featuredSec.classList.add('sc-entered');
+      device.classList.add('is-sweeping');
+      setTimeout(() => setSplit(12), 260);
+      setTimeout(() => device.classList.remove('is-sweeping'), 1500);
+    }, { threshold: 0.18 });
+    scIo.observe(featuredSec);
+  } else {
+    if (featuredSec) featuredSec.classList.add('sc-entered');
+    setSplit(12);
+  }
 })();
 
 // one-click copy email button (Suggestion 2)
@@ -282,6 +458,25 @@ if(copyBtn){
   const u=()=>{const m=document.documentElement.scrollHeight-innerHeight;b.style.setProperty('--p',m>0?(scrollY/m).toFixed(4):0)};
   addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 
+// Studio Spec Book tabs (#about)
+const craftTabs = document.getElementById('craft-tabs');
+const craftStage = document.getElementById('craft-stage');
+if (craftTabs && craftStage) {
+  craftTabs.addEventListener('click', e => {
+    const btn = e.target.closest('.craft-tab');
+    if (!btn) return;
+    const target = btn.dataset.panel;
+    [...craftTabs.querySelectorAll('.craft-tab')].forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    [...craftStage.querySelectorAll('.craft-panel')].forEach(p => {
+      p.classList.toggle('on', p.dataset.panel === target);
+    });
+  });
+}
+
 // dynamic copyright year
 const yrEl=document.getElementById('yr');if(yrEl)yrEl.textContent=new Date().getFullYear();
 
@@ -296,7 +491,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();burger.focus();}
 });
-const ids=['home','projects','skills','about','contact'];
+const ids=['home','projects','reel','about','contact'];
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const h='#'+e.target.id;links.forEach(a=>{const on=a.getAttribute('href')===h;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');})}}),{rootMargin:'-45% 0px -50% 0px'});
   ids.forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
