@@ -180,23 +180,113 @@ const PROJECTS = [
     }
   };
 
-  const wireframeMarkup = type => type === 'mobile'
-    ? `<div class="wf-bar"><span class="wf-pill" style="width:46%"></span><span class="wf-dot"></span></div>
-       <div class="wf-box wf-hero wf-skel"><span class="wf-line w70"></span><span class="wf-line w45"></span><span class="wf-pill" style="width:52%;margin-top:auto"></span></div>
-       <div class="wf-row"><div class="wf-box wf-card wf-skel"><span class="wf-line w45"></span><span class="wf-line w70"></span></div><div class="wf-box wf-card wf-skel"><span class="wf-line w45"></span><span class="wf-line w70"></span></div></div>
-       <div class="wf-box wf-list wf-skel"><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
-       <div class="wf-box wf-list wf-skel"><span class="wf-line w70"></span><span class="wf-line w45"></span></div>
-       <div class="wf-box wf-nav"><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span></div>`
-    : `<div class="wf-bar"><span class="wf-pill" style="width:74px"></span><span class="wf-pill" style="width:156px"></span><span class="wf-dot"></span></div>
-       <div class="wf-web-hero">
-         <div class="wf-web-copy">
-           <span class="wf-pill" style="width:62%"></span>
-           <div class="wf-box wf-skel" style="height:48px"><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
-           <div class="wf-box wf-skel" style="height:30px;width:82%"><span class="wf-line w70"></span></div>
-           <span class="wf-pill" style="width:98px;height:24px;margin-top:6px"></span>
-         </div>
-         <div class="wf-web-circle"><span class="wf-cross"></span></div>
-       </div>`;
+  const WIREFRAMES = {
+    'mersal-app': () => `
+      <div class="wf-bar"><span class="wf-dot"></span><span class="wf-label">Mersal / Home</span><span class="wf-pill" style="width:46%"></span></div>
+      <div class="wf-box wf-skel" style="height:108px"><span class="wf-label">Map &amp; Location</span><span class="wf-line w70"></span><span class="wf-pill" style="width:58%;margin-top:auto"></span></div>
+      <div class="wf-box wf-skel" style="height:64px"><span class="wf-label">New Delivery CTA</span><span class="wf-line w85"></span></div>
+      <div class="wf-row"><div class="wf-box wf-card wf-skel"><span class="wf-line w45"></span><span class="wf-line w70"></span></div><div class="wf-box wf-card wf-skel"><span class="wf-line w45"></span><span class="wf-line w70"></span></div></div>
+      <div class="wf-box wf-list wf-skel"><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
+      <div class="wf-box wf-nav"><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span></div>`,
+    'mersal-orders': () => `
+      <div class="wf-bar"><span class="wf-label">Mersal / Orders</span><span class="wf-pill" style="width:36%"></span></div>
+      <div class="wf-row" style="grid-template-columns:repeat(3,1fr)"><span class="wf-pill"></span><span class="wf-pill"></span><span class="wf-pill"></span></div>
+      <div class="wf-box wf-skel" style="height:78px"><span class="wf-label">Order #1042</span><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
+      <div class="wf-box wf-skel" style="height:78px"><span class="wf-label">Order #1039</span><span class="wf-line w70"></span><span class="wf-line w45"></span></div>
+      <div class="wf-box wf-skel" style="height:78px"><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
+      <div class="wf-box wf-nav"><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span></div>`,
+    'taskmind-app': () => `
+      <div class="wf-bar"><span class="wf-dot"></span><span class="wf-label">TaskMind / Home</span><span class="wf-pill" style="width:42%"></span></div>
+      <div class="wf-box wf-skel" style="height:76px"><span class="wf-label">AI Coach Banner</span><span class="wf-line w85"></span><span class="wf-pill" style="width:48%;margin-top:auto"></span></div>
+      <div class="wf-box wf-skel" style="height:56px"><span class="wf-label">Daily Progress</span><div class="wf-slider"><i></i></div></div>
+      <div class="wf-box wf-skel" style="height:82px"><span class="wf-label">Upcoming Tasks</span><span class="wf-line w70"></span><span class="wf-line w45"></span></div>
+      <div class="wf-box wf-skel" style="height:68px"><span class="wf-label">Habits</span><span class="wf-line w85"></span></div>
+      <div class="wf-box wf-nav"><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span></div>`,
+    'taskmind-ai': () => `
+      <div class="wf-bar"><span class="wf-dot"></span><span class="wf-label">AI Coach</span><span class="wf-dot"></span></div>
+      <div class="wf-bubble ai"><span class="wf-label">AI Assistant</span><span class="wf-line w85"></span><span class="wf-line w70"></span></div>
+      <div class="wf-row"><span class="wf-pill"></span><span class="wf-pill"></span></div>
+      <div class="wf-bubble me"><span class="wf-line w85"></span></div>
+      <div class="wf-bubble ai"><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
+      <div class="wf-box wf-nav" style="justify-content:space-between"><span class="wf-line w70"></span><span class="wf-dot"></span></div>`,
+    'ajir-app': () => `
+      <div class="wf-bar"><span class="wf-label">Ajir / Prayers</span><span class="wf-pill" style="width:38%"></span></div>
+      <div class="wf-box wf-skel" style="height:82px"><span class="wf-label">Next Prayer Countdown</span><span class="wf-line w70"></span><span class="wf-line w45"></span></div>
+      <div class="wf-prayer-row"><span class="wf-dot"></span><span class="wf-line w45"></span></div>
+      <div class="wf-prayer-row"><span class="wf-dot"></span><span class="wf-line w45"></span></div>
+      <div class="wf-prayer-row"><span class="wf-dot"></span><span class="wf-line w45"></span></div>
+      <div class="wf-prayer-row"><span class="wf-dot"></span><span class="wf-line w45"></span></div>
+      <div class="wf-prayer-row"><span class="wf-dot"></span><span class="wf-line w45"></span></div>
+      <div class="wf-box wf-nav"><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span></div>`,
+    'ajir-azkar': () => `
+      <div class="wf-bar"><span class="wf-label">Ajir / Azkar</span><span class="wf-dot"></span></div>
+      <div class="wf-pill" style="height:26px;width:100%"></div>
+      <div class="wf-row"><div class="wf-box wf-card wf-skel"><span class="wf-label">Morning</span><span class="wf-line w70"></span></div><div class="wf-box wf-card wf-skel"><span class="wf-label">Evening</span><span class="wf-line w70"></span></div></div>
+      <div class="wf-row"><div class="wf-box wf-card wf-skel"><span class="wf-label">Sleep</span><span class="wf-line w45"></span></div><div class="wf-box wf-card wf-skel"><span class="wf-label">Prayer</span><span class="wf-line w45"></span></div></div>
+      <div class="wf-box wf-list wf-skel"><span class="wf-line w70"></span></div>
+      <div class="wf-box wf-nav"><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span></div>`,
+    'ajir-home': () => `
+      <div class="wf-bar"><span class="wf-label">Ajir / Home</span><span class="wf-pill" style="width:40%"></span></div>
+      <div class="wf-box wf-skel" style="height:96px"><span class="wf-label">Hijri &amp; Prayer</span><span class="wf-line w70"></span><span class="wf-line w45"></span></div>
+      <div class="wf-row"><div class="wf-box wf-card wf-skel"><span class="wf-label">Quran</span><span class="wf-line w70"></span></div><div class="wf-box wf-card wf-skel"><span class="wf-label">Azkar</span><span class="wf-line w70"></span></div></div>
+      <div class="wf-box wf-list wf-skel"><span class="wf-label">Daily Streak</span><span class="wf-line w85"></span></div>
+      <div class="wf-box wf-nav"><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span></div>`,
+    'alziro-web': () => `
+      <div class="wf-bar"><span class="wf-label">JS Learning / Lesson</span><span class="wf-pill" style="width:120px"></span></div>
+      <div class="wf-split-rtl">
+        <div class="wf-col">
+          <div class="wf-box wf-skel" style="height:56px"><span class="wf-label">01 Intro to JS</span><span class="wf-line w85"></span></div>
+          <div class="wf-box wf-skel" style="flex:1"><span class="wf-line w85"></span><span class="wf-line w70"></span><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
+        </div>
+        <div class="wf-box wf-skel"><span class="wf-label">Lessons</span><span class="wf-line w85"></span><span class="wf-line w70"></span><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
+      </div>`,
+    'adidas-web': () => `
+      <div class="wf-bar"><span class="wf-label">Adidas / Hero</span><span class="wf-pill" style="width:130px"></span><span class="wf-dot"></span></div>
+      <div class="wf-web-hero">
+        <div class="wf-web-copy">
+          <span class="wf-label">Streetwear Drop</span>
+          <div class="wf-box wf-skel" style="height:48px"><span class="wf-line w85"></span><span class="wf-line w45"></span></div>
+          <div class="wf-box wf-skel" style="height:26px;width:78%"><span class="wf-line w70"></span></div>
+          <span class="wf-pill" style="width:94px;height:22px"></span>
+        </div>
+        <div class="wf-web-circle"><span class="wf-cross"></span></div>
+      </div>`,
+    'portfolio-web': () => `
+      <div class="wf-bar"><span class="wf-label">Portfolio v2</span><span class="wf-pill" style="width:140px"></span></div>
+      <div class="wf-web-hero">
+        <div class="wf-web-copy">
+          <span class="wf-label">Hero Intro</span>
+          <div class="wf-box wf-skel" style="height:52px"><span class="wf-line w85"></span><span class="wf-line w70"></span></div>
+          <div class="wf-row"><span class="wf-pill" style="height:20px"></span><span class="wf-pill" style="height:20px"></span></div>
+        </div>
+        <div class="wf-box wf-skel" style="height:150px"><span class="wf-label">Visual</span><span class="wf-cross" style="margin:auto"></span></div>
+      </div>`,
+    'password-web': () => `
+      <div class="wf-center">
+        <div class="wf-modal">
+          <span class="wf-label">Password Generator</span>
+          <div class="wf-box wf-skel" style="height:34px"><span class="wf-line w70"></span></div>
+          <div class="wf-slider"><i></i></div>
+          <div class="wf-checks"><span class="wf-chk"></span><span class="wf-chk"></span><span class="wf-chk"></span><span class="wf-chk"></span></div>
+          <span class="wf-pill" style="height:26px;width:100%"></span>
+        </div>
+      </div>`,
+    'weather-web': () => `
+      <div class="wf-center">
+        <div class="wf-modal" style="width:min(210px,80%);text-align:center">
+          <div class="wf-bar"><span class="wf-pill" style="width:76%"></span><span class="wf-dot"></span></div>
+          <div class="wf-circle-sm"></div>
+          <span class="wf-line w45" style="margin:0 auto"></span>
+          <span class="wf-line w70" style="margin:0 auto"></span>
+          <div class="wf-row"><div class="wf-box" style="height:32px"></div><div class="wf-box" style="height:32px"></div></div>
+        </div>
+      </div>`
+  };
+
+  const wireframeMarkup = imgPath => {
+    const key = (imgPath || '').split('/').pop().replace(/\.[^.]+$/, '');
+    return (WIREFRAMES[key] || WIREFRAMES['mersal-app'])();
+  };
 
   const renderNav = () => {
     if (!elList.children.length) {
@@ -268,7 +358,7 @@ const PROJECTS = [
     }
     elShot.src = p.img;
     elShot.alt = `${p.title} live screenshot`;
-    elWire.innerHTML = wireframeMarkup(p.type);
+    elWire.innerHTML = wireframeMarkup(p.img);
 
     const icons = ["▢", "✦", "◈"];
     elFloatL.innerHTML = p.figmaTags.map((t, i) => `<span class="sc-pill"><i class="ic">${icons[i % icons.length]}</i>${esc(t)}</span>`).join('');
@@ -295,6 +385,7 @@ const PROJECTS = [
       const btn = e.target.closest('.sc-scr-btn');
       if (!btn) return;
       elShot.src = btn.dataset.src;
+      elWire.innerHTML = wireframeMarkup(btn.dataset.src);
       [...elScreenTabs.querySelectorAll('.sc-scr-btn')].forEach(b => {
         const on = b === btn;
         b.classList.toggle('on', on);

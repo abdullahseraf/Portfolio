@@ -510,6 +510,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #171717;outline-offset:3p
 .wf-web-copy{display:flex;flex-direction:column;gap:10px}
 .wf-web-circle{width:100%;aspect-ratio:1;max-height:175px;border-radius:50%;border:1.5px dashed rgba(23,23,23,.22);background:rgba(255,255,255,.72);justify-self:center;display:grid;place-items:center}
 .wf-cross{width:28px;height:28px;border:1.5px dashed rgba(23,23,23,.18);border-radius:6px;transform:rotate(45deg)}
+.wf-label{font-size:9px;font-weight:600;letter-spacing:.08em;color:rgba(23,23,23,.42);text-transform:uppercase}
+.wf-split-rtl{flex:1;display:grid;grid-template-columns:1.35fr .65fr;gap:12px;padding:6px 2px}
+.wf-col{display:flex;flex-direction:column;gap:8px}
+.wf-center{flex:1;display:grid;place-items:center;padding:8px}
+.wf-modal{width:min(240px,86%);padding:14px;border:1.5px dashed rgba(23,23,23,.24);border-radius:16px;background:rgba(255,255,255,.78);display:flex;flex-direction:column;gap:9px}
+.wf-slider{height:6px;border-radius:999px;background:rgba(23,23,23,.12);position:relative}
+.wf-slider i{position:absolute;left:58%;top:50%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;border:1.5px dashed rgba(23,23,23,.4);background:#fff}
+.wf-checks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.wf-chk{height:18px;border:1.5px dashed rgba(23,23,23,.2);border-radius:6px;display:flex;align-items:center;padding:0 6px;gap:5px}
+.wf-chk::before{content:"";width:8px;height:8px;border-radius:2px;border:1.5px dashed rgba(23,23,23,.3)}
+.wf-circle-sm{width:54px;height:54px;border-radius:50%;border:1.5px dashed rgba(23,23,23,.24);margin:0 auto}
+.wf-prayer-row{height:28px;border:1.5px dashed rgba(23,23,23,.2);border-radius:9px;display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+.wf-bubble{padding:9px 11px;border:1.5px dashed rgba(23,23,23,.22);border-radius:12px;display:flex;flex-direction:column;gap:5px}
+.wf-bubble.me{width:72%;align-self:flex-end;background:rgba(23,23,23,.04)}
+.wf-bubble.ai{width:84%;align-self:flex-start;background:rgba(255,255,255,.8)}
 
 .sc-divider{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;transform:translateX(-50%);background:linear-gradient(180deg,#b8995f 0%,#e2c483 50%,#b8995f 100%);z-index:5;cursor:ew-resize;touch-action:none;box-shadow:0 0 14px rgba(184,153,95,.35)}
 .sc-divider::before{content:"";position:absolute;inset:0 -18px}
